@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NetSim • Network lab</title>
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+  <body>
+    <header>
+      <div class="flex">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="#62ecc4">
+          <path d="M6 22L15 6L26 23L6 22" stroke="#62ecc4" stroke-width="2.7" fill="none" />
+          <circle cx="6" cy="22" r="5" />
+          <circle cx="15" cy="6" r="5" />
+          <circle cx="26" cy="23" r="5" /></svg
+        ><strong>NetSim</strong><small>Network simulator</small>
+      </div>
+      <div class="flex">
+        <button id="openFile" data-icon="open">Open</button
+        ><input type="file" id="file" accept=".json" hidden /><button id="save" data-icon="save">
+          Save
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="spread top">
+        <div class="flex">
+          <h1>Network topology</h1>
+          <span class="tag">Undirected</span>
+        </div>
+        <div class="flex tools">
+          <button id="undo" title="Undo edit" aria-label="Undo" data-icon="undo"></button
+          ><button id="redo" title="Redo edit" aria-label="Redo" data-icon="redo"></button
+          ><button id="list" data-icon="list">Adjacency list</button
+          ><button id="demo" data-icon="reset">Demo</button
+          ><button id="clear" class="flat danger" data-icon="trash">Clear</button>
+        </div>
+      </div>
+      <div class="grid">
+        <section class="box">
+          <div class="surface">
+            <svg id="graph" aria-label="Interactive device network"></svg>
+            <div class="overlay" id="count"></div>
+            <div class="legend"><span>Highlighted</span><span>Link latency (ms)</span></div>
+            <button
+              id="fit"
+              title="Reset device layout"
+              aria-label="Reset device layout"
+              data-icon="fit"
+            ></button>
+          </div>
+          <div class="bottom" aria-live="polite">
+            <h3 id="resultTitle"></h3>
+            <div class="spread">
+              <strong id="result"></strong><button id="replay" data-icon="reset">Replay</button>
+            </div>
+            <p id="detail"></p>
+          </div>
+        </section>
+        <aside>
+          <nav>
+            <button class="active">Traverse</button><button>Edit</button><button>Analyze</button>
+          </nav>
+          <section id="routes">
+            <h3>Algorithm</h3>
+            <button class="choice active" id="bfs">
+              <i></i><span>Breadth-first search<small>BFS · Fewest hops</small></span>
+            </button>
+            <button class="choice" id="dfs">
+              <i></i><span>Depth-first search<small>DFS · Reachable devices</small></span>
+            </button>
+          </section>
+          <div id="ends" class="pair">
+            <label>From<select id="a"></select></label
+            ><button id="swap" data-icon="swap" aria-label="Swap endpoints"></button
+            ><label id="to">To<select id="b"></select></label>
+          </div>
+          <section id="runPanel">
+            <label
+              >Playback speed<select id="speed">
+                <option value="950">0.5×</option>
+                <option value="470" selected>1×</option>
+                <option value="235">2×</option>
+              </select></label
+            >
+            <button class="wide primary" id="run" data-icon="play">Run traversal</button>
+            <div class="note" id="explain"></div>
+          </section>
+          <section id="editPanel" hidden>
+            <div class="pair">
+              <label
+                >Latency (ms)<input id="ms" type="number" min="0" max="99999" value="2" /></label
+              ><label>Cost<input id="cost" type="number" min="0" max="99999" value="1" /></label>
+            </div>
+            <div class="row">
+              <button class="primary" id="addLink">Add link</button
+              ><button id="cut">Cut link</button>
+            </div>
+            <div class="note">
+              <h3>Devices</h3>
+              <div class="pair">
+                <label>Device ID<select id="device"></select></label
+                ><button id="addNode">Add</button
+                ><button id="removeNode" class="danger">Remove</button>
+              </div>
+              Removing a device also removes its links. Undo restores both.
+            </div>
+          </section>
+          <section id="analysis" hidden>
+            <h2>Sort links by cost</h2>
+            <div class="row">
+              <button id="merge">Merge sort</button><button id="quick">Quick sort</button>
+            </div>
+            <div class="note">
+              <h2>Rank by latency</h2>
+              <div class="pair">
+                <label>Rank (k)<input type="number" id="k" min="1" value="3" /></label>
+              </div>
+              <button id="selectK" class="primary wide">Run Quickselect</button>
+              <p style="margin-top: 12px">
+                Rank 1 gives the lowest latency. Equal values occupy separate ranks.
+              </p>
+            </div>
+          </section>
+        </aside>
+      </div>
+      <footer class="spread">
+        <span>Drag devices to rearrange the network.</span
+        ><span id="status">Starting C++ engine…</span>
+      </footer>
+    </main>
+    <dialog id="modal">
+      <div class="spread">
+        <h2 id="heading"></h2>
+        <button id="dismiss">Close</button>
+      </div>
+      <div id="table"></div>
+    </dialog>
+    <script src="generated/engine.js"></script>
+    <script src="scripts/engine.js"></script>
+    <script src="scripts/graph.js"></script>
+    <script src="scripts/traversal.js"></script>
+    <script src="scripts/editor.js"></script>
+    <script src="scripts/analysis.js"></script>
+    <script src="scripts/files.js"></script>
+    <script src="scripts/startup.js"></script>
+  </body>
+</html>
