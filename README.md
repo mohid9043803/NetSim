@@ -31,3 +31,6 @@ Run in the project root with g++ on PATH. No Qt needed.
     .\checks.exe
 
 The tests exercise the graph, traversal, history and ordering algorithms independently of the UI. The live graph starts fresh on reload. Save a JSON snapshot before leaving the page.
+
+
+Traversals of graphs include bfs, dfs.
