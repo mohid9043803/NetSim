@@ -4,12 +4,13 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent)
 web = Path('web')
 if '--web-only' not in sys.argv:
+    zig = os.environ.get('ZIG', 'zig')
     with tempfile.TemporaryDirectory() as temp:
         obj = Path(temp) / 'bridge.o'
         wasm = Path(temp) / 'engine.wasm'
-        subprocess.run(['zig','c++','-target','wasm32-wasi','-std=c++17','-fno-exceptions',
+        subprocess.run([zig,'c++','-target','wasm32-wasi','-std=c++17','-fno-exceptions',
                         '-Os','-c','cpp/web/Bridge.cpp','-o',obj],check=True)
-        subprocess.run(['zig','cc','-target','wasm32-wasi','-mexec-model=reactor',
+        subprocess.run([zig,'cc','-target','wasm32-wasi','-mexec-model=reactor',
                         '-s',obj,'-o',wasm],check=True)
         data = base64.b64encode(wasm.read_bytes()).decode()
         (web/'generated/engine.js').write_text(
@@ -25,3 +26,5 @@ html=re.sub(r'<link rel="stylesheet" href="styles/main.css"\s*/?>',
 assert 'src="' not in html and 'href="styles/' not in html
 Path('dist').mkdir(exist_ok=True)
 Path('dist/index.html').write_text(html,encoding='utf8')
+if '--publish' in sys.argv:
+    Path('index.html').write_text(html,encoding='utf8')

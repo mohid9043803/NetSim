@@ -1,9 +1,11 @@
 #ifdef NETSIM_BUILD
-std::string Network::fewestHops(char start, char end) const {
+std::string Network::fewestHops(char start, char end, Trace *log) const {
+    if (log) log->clear();
     if (!has(start) || !has(end))
         return "";
     int s = index(start), t = index(end);
     int parent[N];
+    int depth[N] = {};
     VertexQueue<N> queue;
     for (int &p : parent)
         p = -1;
@@ -12,15 +14,16 @@ std::string Network::fewestHops(char start, char end) const {
     parent[s] = s;
     while (!queue.empty()) {
         int u = queue.dequeue();
-        if (u == t)
-            break;
-        for (Edge *e = head[u]; e; e = e->next) {
+        for (Edge *e = u == t ? nullptr : head[u]; e; e = e->next) {
             int v = e->to;
             if (parent[v] == -1) {
                 parent[v] = u;
+                depth[v] = depth[u] + 1;
                 queue.enqueue(v);
             }
         }
+        if (log) log->push_back({u, u == s ? -1 : parent[u], depth[u], queue.contents()});
+        if (u == t) break;
     }
     if (parent[t] == -1)
         return "";

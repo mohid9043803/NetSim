@@ -10,6 +10,15 @@ struct Topology {
     std::vector<Link> links;
 };
 
+// A frame follows a dequeue, a DFS entry or a minimum extraction.
+struct Frame {
+    int vertex, parent;
+    long long distance;
+    std::string frontier;
+    std::vector<long long> priorities = {};
+};
+using Trace = std::vector<Frame>;
+
 // The first build uses single-letter device IDs, A through Z.
 class Network {
     static constexpr int N = 26;
@@ -27,7 +36,7 @@ class Network {
     bool active[N] = {};
     static int index(char id);
     void eraseOneWay(int from, int to);
-    void visit(int u, bool seen[], std::string &order) const;
+    void visit(int u, bool seen[], std::string &order, Trace *log, std::string &stack) const;
 
   public:
     Network() = default;
@@ -36,17 +45,19 @@ class Network {
     Topology snapshot() const;
     void restore(const Topology &state);
     void demo();
-    long long latency(const std::string &path) const;
+    long long latency(const std::string &path, bool useCost = false) const;
     Network(const Network &) = delete;
     Network &operator=(const Network &) = delete;
     ~Network();
     bool has(char id) const;
+    std::string bucketKeys(int i) const { return ids.keys(i); }
     bool add(char id);
     bool remove(char id);
     bool connect(char a, char b, int latency, int cost);
     bool disconnect(char a, char b);
-    std::string fewestHops(char start, char end) const;
-    std::string reachable(char start) const;
+    std::string fewestHops(char start, char end, Trace *log = nullptr) const;
+    std::string reachable(char start, Trace *log = nullptr) const;
+    std::string shortest(char start, char end, bool useCost, Trace *log = nullptr) const;
 };
 
 int Network::index(char id) { return id >= 'A' && id <= 'Z' ? id - 'A' : -1; }
@@ -106,7 +117,7 @@ void Network::demo() {
               {'D', 'E', 2, 1},
               {'B', 'E', 9, 9}}});
 }
-long long Network::latency(const std::string &path) const {
+long long Network::latency(const std::string &path, bool useCost) const {
     if (path.empty() || !has(path[0]))
         return -1;
     long long total = 0;
@@ -116,7 +127,7 @@ long long Network::latency(const std::string &path) const {
             e = e->next;
         if (!e)
             return -1;
-        total += e->latency;
+        total += useCost ? e->cost : e->latency;
     }
     return total;
 }

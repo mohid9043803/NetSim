@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include <utility>
+#include <algorithm>
+#include <climits>
 
 #include "hash/DeviceHash.cpp"
 #include "graph/Network.cpp"
@@ -18,3 +20,8 @@ using List = std::vector<Link>;
 #include "partition/Partition.cpp"
 #include "quick_sort/QuickSort.cpp"
 #include "quickselect/Quickselect.cpp"
+#include "routing/Dijkstra.cpp"
+#include "planning/SpanningForest.cpp"
+#include "planning/Critical.cpp"
+#include "trees/DeviceTree.cpp"
+#include "queue/PacketBuffer.cpp"

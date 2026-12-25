@@ -7,6 +7,12 @@ template <int Capacity> class VertexQueue {
 
   public:
     bool empty() const { return front == rear; }
+    std::string contents() const {
+        std::string result;
+        for (int i = front; i < rear; ++i)
+            result += char('A' + values[i]);
+        return result;
+    }
     void enqueue(int v) {
         assert(rear < Capacity);
         values[rear++] = v;

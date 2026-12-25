@@ -16,6 +16,12 @@ class DeviceHash {
     int lookup(char id) const;
     bool put(char id);
     void erase(char id);
+    std::string keys(int i) const {
+        std::string chain;
+        if (i >= 0 && i < 11)
+            for (Entry *e = buckets[i]; e; e = e->next) chain += e->key;
+        return chain;
+    }
 };
 
 static unsigned bucket(char id) { return static_cast<unsigned char>(id) % 11; }

@@ -1,677 +1,380 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>NetSim • Network lab</title>
-    <style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #0c1018;
-  color: #edf1fa;
-  font:
-    15px/1.5 "Segoe UI",
-    Arial,
-    sans-serif;
-  --mint: #62ecc4;
-  --line: #2b3445;
-  --muted: #9daec5;
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NetSim · Network laboratory</title>
+  <style>
+* {box-sizing:border-box}
+:root {
   color-scheme: dark;
-}
-header,
-nav,
-.flex,
-.spread,
-.legend,
-button,
-.row,
-.pair {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.spread,
-header {
-  justify-content: space-between;
-}
-header {
-  padding: 16px 3vw;
-  border-bottom: 1px solid var(--line);
-  background: #111620;
-}
-header strong {
-  font-size: 23px;
-  letter-spacing: -1px;
-}
-header small {
-  border-left: 1px solid #414958;
-  padding-left: 15px;
-  margin-left: 6px;
-}
-small,
-.muted,
-label,
-.legend {
-  color: var(--muted);
-  font-size: 13px;
-}
-svg.ico {
-  width: 17px;
-  height: 17px;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-button,
-select,
-input {
-  background: #1c2432;
-  border: 1px solid #344054;
-  border-radius: 9px;
-  font: inherit;
-  font-size: 14px;
-  color: inherit;
-  padding: 10px 13px;
-  min-width: 0;
-}
-button {
-  cursor: pointer;
-  justify-content: center;
-  font-weight: 550;
-  transition: 0.14s;
-}
-button:hover,
-button.active {
-  background: #273546;
-  border-color: #60738c;
-}
-button:disabled {
-  opacity: 0.38;
-  cursor: default;
-}
-button.primary {
-  background: var(--mint);
-  border-color: transparent;
-  color: #072d26;
-  font-weight: 700;
-}
-button.primary:hover {
-  background: #91ffde;
-}
-button.flat {
-  background: none;
-  border-color: transparent;
-  color: #b3c1d6;
-}
-button.flat:hover {
-  background: #232d3e;
-  color: white;
-}
-button:focus-visible,
-select:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--mint);
-}
-main {
-  max-width: 1800px;
-  margin: auto;
-  padding: 24px 3vw;
-}
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-}
-h1 {
-  font-size: 25px;
-  letter-spacing: -0.7px;
-}
-h2 {
-  font-size: 17px;
-}
-h3,
-.tag {
-  font: 600 11px/1.5 monospace;
-  text-transform: uppercase;
-  letter-spacing: 1.4px;
-  color: var(--muted);
-}
-.tag {
-  color: var(--mint);
-  background: #173531;
-  border-radius: 6px;
-  padding: 5px 9px;
-}
-.top {
-  margin-bottom: 19px;
-}
-.tools {
-  gap: 5px;
-}
-.tools button {
-  padding: 9px;
-}
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 345px;
-  gap: 18px;
-}
-.box,
-aside,
-dialog {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #141b27;
-  overflow: hidden;
-}
-.box {
-  display: flex;
-  flex-direction: column;
-}
-.surface {
-  position: relative;
-  background:
-    radial-gradient(#2b364e 1px, transparent 1px) 0 0/21px 21px,
-    radial-gradient(ellipse at center, #192438, #101723);
-  flex: 1;
-  min-height: clamp(410px, 55vh, 780px);
-}
-#graph {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  user-select: none;
-}
-.overlay {
-  position: absolute;
-  left: 17px;
-  top: 16px;
-  font-size: 13px;
-  color: #bbcade;
-  pointer-events: none;
-}
-.overlay b {
-  color: #fff;
-}
-.legend {
-  position: absolute;
-  bottom: 16px;
-  left: 18px;
-  gap: 15px;
-  pointer-events: none;
-}
-.legend span:before {
-  display: inline-block;
-  content: "";
-  width: 17px;
-  height: 3px;
-  background: #72839e;
-  margin-right: 7px;
-  vertical-align: middle;
-}
-.legend span:first-child:before {
-  background: var(--mint);
-}
-#fit {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-}
-.bottom {
-  padding: 18px 22px;
-  border-top: 1px solid var(--line);
-  min-height: 120px;
-}
-.bottom h3 {
-  margin-bottom: 10px;
-}
-.bottom strong {
-  font-size: 19px;
-}
-.bottom p {
-  color: #b9c8de;
-  font-size: 14px;
-  margin-top: 5px;
-}
-.chip {
-  display: inline-block;
-  background: #1b3c3b;
-  border: 1px solid #326358;
-  border-radius: 8px;
-  padding: 5px 11px;
-  color: var(--mint);
-  font-size: 16px;
-}
-.arrow {
-  color: #8293ad;
-  margin: 0 9px;
-}
-aside {
-  padding: 20px;
-}
-nav {
-  margin: 0 0 22px;
-  background: #0c111c;
-  border-radius: 10px;
-  padding: 4px;
-  gap: 2px;
-}
-nav button {
-  flex: 1;
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  padding: 8px 3px;
-}
-nav button.active {
-  color: #fff;
-  background: #2a3547;
-}
-label {
-  display: block;
-  flex: 1;
-  min-width: 0;
-  font-weight: 500;
-}
-select,
-input {
-  display: block;
-  width: 100%;
-  margin-top: 6px;
-  color: #eef3ff;
-  font-size: 15px;
-}
-.pair {
-  margin: 17px 0;
-  align-items: end;
-}
-.pair button {
-  height: 44px;
-  padding: 9px;
-}
-.row {
-  margin: 12px 0;
-}
-.row > * {
-  flex: 1;
-}
-.wide {
-  width: 100%;
-  margin-top: 14px;
-}
-.choice {
-  text-align: left;
-  justify-content: start;
-  width: 100%;
-  margin: 10px 0;
-  padding: 13px;
-  gap: 12px;
-}
-.choice.active {
-  background: #163332;
-  border-color: #45ba9c;
-  color: var(--mint);
-}
-.choice i {
-  width: 15px;
-  height: 15px;
-  border-radius: 100%;
-  border: 1px solid #7789a0;
-}
-.choice.active i {
-  border: 4px solid var(--mint);
-}
-.choice small {
-  display: block;
-  font-weight: 400;
-  margin-top: 2px;
-}
-.note {
-  border-top: 1px solid var(--line);
-  margin-top: 21px;
-  padding-top: 17px;
-  color: #a7b7cd;
-  font-size: 13px;
-}
-.note b {
-  display: block;
-  color: #e0e7f5;
-  margin-bottom: 6px;
-}
-.green {
-  color: var(--mint);
-}
-.danger {
-  color: #ffabac;
-}
-footer {
-  padding: 14px 0;
-  color: #91a1ba;
-  font-size: 12px;
-}
-dialog {
-  color: inherit;
-  width: min(480px, 95%);
-  padding: 22px;
-  max-height: 80vh;
-  overflow: auto;
-}
-dialog::backdrop {
-  background: #0009;
-}
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-top: 14px;
-}
-td,
-th {
-  text-align: left;
-  padding: 10px;
-  border-bottom: 1px solid var(--line);
-}
-th {
-  color: var(--muted);
-  font-size: 13px;
-}
-[hidden] {
-  display: none !important;
-}
-.device {
-  cursor: grab;
-}
-.device:hover circle:last-of-type {
-  stroke: white;
-}
-.device:active {
-  cursor: grabbing;
-}
-@media (max-width: 920px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-  }
-  aside {
-    padding: 14px;
-  }
-  header small,
-  .top .tag {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-  .surface {
-    min-height: 335px;
-  }
-  .top,
-  .bottom .spread {
-    align-items: start;
-    flex-wrap: wrap;
-  }
-  header,
-  main {
-    padding: 12px;
-  }
-  .tools {
-    flex-wrap: wrap;
-  }
-  .tools button,
-  header button {
-    font-size: 12px;
-    padding: 7px;
-  }
-  h1 {
-    font-size: 20px;
-  }
-  .legend {
-    font-size: 11px;
-    left: 10px;
-  }
-  .bottom {
-    padding: 14px;
-  }
-  .overlay {
-    font-size: 12px;
-  }
-  footer {
-    flex-wrap: wrap;
-  }
-  header strong {
-    font-size: 19px;
-  }
-  header .flex {
-    gap: 5px;
-  }
-}
-
-@media (min-width: 761px) and (max-height: 850px) {
-  header {
-    padding-block: 10px;
-  }
-  main {
-    padding-top: 16px;
-  }
-  .top {
-    margin-bottom: 13px;
-  }
-  aside {
-    padding: 16px;
-  }
-  nav {
-    margin-bottom: 15px;
-  }
-  .note {
-    margin-top: 15px;
-    padding-top: 12px;
-  }
-  .bottom {
-    padding: 12px 19px;
-    min-height: 110px;
-  }
-  .bottom h3 {
-    margin-bottom: 5px;
-  }
-  .surface {
-    min-height: clamp(325px, 51vh, 438px);
-  }
-}
-
-header strong {
-  letter-spacing: -0.6px;
-}
-header .badge {
-  color: var(--mint);
-  font: 600 11px monospace;
-  letter-spacing: 1px;
-}
-.device circle:last-of-type {
-  filter: drop-shadow(0 3px 6px #090d1766);
-}
-#graph text {
-  font-family: "Segoe UI", sans-serif;
-}
-.surface {
-  background:
-    radial-gradient(#30405a 0.8px, transparent 1px) 0 0/22px 22px,
-    radial-gradient(ellipse at center, #19263b, #0f1622);
-}
-.bottom h3 {
-  color: var(--mint);
-}
-button:disabled {
-  cursor: default;
-}
-@media (min-width: 1000px) and (min-height: 850px) {
-  .surface {
-    min-height: calc(100vh - 365px);
-  }
-}
-@media (max-width: 500px) {
-  .tools {
-    gap: 4px;
-  }
-  .tools button {
-    padding: 6px;
-  }
-  header .badge {
-    display: none;
-  }
-  .top {
-    margin-bottom: 12px;
-  }
-}
+  --bg:#0b1019; --panel:#131c2a; --line:#29364a; --soft:#1b2739;
+  --text:#f0f5ff; --dim:#9aacc5; --mint:#64edc5; --red:#ff8999;
+  --blue:#83b8ff; --gold:#f6c77c;
+  font:15px/1.48 "Segoe UI",Arial,sans-serif;
+}
+body {margin:0;background:var(--bg);color:var(--text)}
+[hidden] {display:none!important}
+header {background:#101825;border-bottom:1px solid var(--line)}
+.bar,main {width:min(1600px,94%);margin:auto}
+.bar,.row,.brand,nav,button,.canvas-head,#legend,footer,#timeline,.switch,.history,.chipset {
+  display:flex;align-items:center;gap:10px
+}
+.bar {height:72px}
+.brand {color:#f2fbff;font-size:24px;font-weight:700;letter-spacing:-1px;padding-right:22px;
+  margin-right:5px;border-right:1px solid var(--line)}
+.brand svg {fill:var(--mint);color:var(--mint);width:32px}
+.spacer {flex:1}
+.wrap,.chipset,footer {flex-wrap:wrap}
+button,select,input {
+  background:var(--soft);border:1px solid #344359;border-radius:9px;color:inherit;
+  padding:10px 13px;min-width:0;font:inherit;font-size:14px;line-height:1.35
+}
+button {cursor:pointer;justify-content:center;font-weight:550;transition:background .15s,border-color .15s}
+button:hover:not(:disabled) {border-color:#526989;background:#25354b}
+button:disabled {opacity:.38;cursor:default}
+:focus-visible {outline:2px solid var(--mint);outline-offset:2px}
+button.primary,#play {color:#092c26;background:var(--mint);border-color:transparent;font-weight:700}
+button.primary:hover:not(:disabled),#play:hover {background:#96f8da}
+.danger {color:var(--red)}
+.ico {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.project {position:relative;min-width:0}
+#projectName {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#examples,.history button {background:transparent;border-color:transparent;padding:8px;color:#c8d4e6}
+.history {gap:1px;border-right:1px solid var(--line);padding-right:12px;margin-right:5px}
+#presets {position:absolute;top:46px;z-index:4;width:225px;background:var(--panel);padding:6px;
+  border:1px solid var(--line);box-shadow:0 16px 50px #0007;border-radius:12px}
+#presets button {display:block;text-align:left;width:100%;border:0;background:none}
+#presets button:hover {background:var(--soft)}
+small {font-size:12px;color:var(--dim);font-weight:400;display:block;margin-top:3px}
+nav {margin:18px 0;gap:6px}
+nav button {color:var(--dim);background:none;border-color:transparent;padding:10px 16px}
+nav button[aria-pressed=true],#edit[aria-pressed=true] {color:var(--mint);background:#153331;border-color:#26554e}
+#edit {border:1px solid #344359;color:var(--text)}
+.workspace {display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:18px}
+article,aside,dialog {background:var(--panel);border:1px solid var(--line);border-radius:16px;min-width:0}
+article {overflow:hidden;display:flex;flex-direction:column}
+.canvas {
+  flex:1;min-height:clamp(400px,calc(100vh - 415px),800px);position:relative;
+  background:radial-gradient(#33445d99 .9px,transparent .95px) center/21px 21px,
+    radial-gradient(ellipse at center,#19283d 0%,#101927 84%)
+}
+.canvas-head {position:absolute;top:16px;left:20px;right:16px;gap:7px;z-index:1}
+#count {font-size:13px;color:var(--dim)}
+#count b {color:var(--text)}
+.canvas-head>button,#timeline button,#speed {padding:8px;font-size:13px;background:#162131}
+.switch {border-radius:10px;padding:3px;background:#0d1420;gap:2px;border:1px solid #2d3a50}
+.switch button {flex:1;color:var(--dim);background:transparent;padding:7px 10px;border:0;border-radius:7px;font-size:13px}
+.switch button[aria-pressed=true] {background:#293950;color:var(--text)}
+#drawing {position:absolute;inset:62px 0 47px;overflow:auto;scrollbar-width:thin}
+#graph {display:block;width:100%;height:100%;user-select:none;touch-action:pan-y}
+#graph text {text-anchor:middle;dominant-baseline:central;font-family:inherit;pointer-events:none}
+.device {cursor:grab;touch-action:none}
+.device:active {cursor:grabbing}
+.device:hover .core {stroke:white}
+.edge {cursor:pointer}
+.edge:hover rect {stroke:var(--mint)}
+#legend {position:absolute;bottom:15px;left:20px;right:14px;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+#legend span {display:inline-flex;align-items:center;gap:6px}
+#legend b {width:9px;height:9px;border-radius:50%;background:var(--key);display:inline-block}
+.output {border-top:1px solid var(--line);padding:18px 22px 16px}
+.eyebrow,h2 {color:var(--dim);font:600 11px/1.5 Consolas,monospace;letter-spacing:1.25px;text-transform:uppercase}
+.eyebrow {color:var(--mint)}
+#metrics {font-size:13px;color:#c0cfe3;font-variant-numeric:tabular-nums}
+#result {margin:12px 0;font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.chipset {gap:8px}
+.chip {display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;min-width:33px;
+  font-size:15px;border:1px solid #305b58;border-radius:8px;background:#183737;color:var(--mint)}
+.arrow {color:#8295b1}
+#timeline {gap:7px}
+#timeline #play {background:var(--mint);color:#092c26;border-color:transparent}
+#timeline #play:hover {background:#96f8da}
+#step {padding:0;margin:0 8px;flex:1;accent-color:var(--mint);cursor:pointer}
+#progress {font:12px Consolas,monospace;color:#ccdaed;white-space:nowrap}
+#speed {width:72px}
+#detail,#hint,#status,#impact {font-size:13px;color:var(--dim)}
+#detail {margin-top:11px;overflow-wrap:anywhere}
+#detail b,#explain b {color:#e2eaf7;font-weight:600}
+aside {padding:22px}
+h1 {font-size:21px;letter-spacing:-.55px;margin:0}
+h2 {margin:21px 0 10px}
+label {display:block;font-size:13px;color:#b3c3da;flex:1;min-width:0}
+aside select,aside input {display:block;width:100%;margin-top:6px;color:var(--text);padding:11px 9px}
+aside .row {align-items:end}
+aside .row>button {flex:1;padding-inline:7px}
+aside .row,aside section>label,.wide,aside section>.switch {margin-top:16px}
+#swap {flex:none;padding:10px 6px;background:none;border-color:transparent;color:var(--dim)}
+#choices {display:grid;gap:8px}
+.choice {width:100%;justify-content:flex-start;text-align:left;gap:12px;padding:11px 12px;background:#172233;border:1px solid #2d3c51}
+.choice .ico {color:var(--dim);width:20px;height:20px}
+.choice .score {margin-left:auto;font-size:13px;white-space:nowrap}
+.choice[aria-pressed=true] {border-color:#47b499;background:#163333;color:var(--mint)}
+.choice[aria-pressed=true] .ico {color:var(--mint)}
+.choice small {margin-top:2px}
+.wide {width:100%;padding:12px}
+#explain {font-size:13px;color:#aabbcf;margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
+#explain b {display:block;margin-bottom:5px}
+#impact:not(:empty) {margin-top:8px;color:var(--gold)}
+footer {justify-content:space-between;margin:13px 2px 18px}
+#hint,#status {font-size:12px}
+#status.ready:before {content:"";background:var(--mint);width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:7px}
+.stat {display:flex;justify-content:space-between;color:var(--dim);padding:10px 0;gap:12px;font-size:14px;border-bottom:1px solid var(--line)}
+.stat strong {color:var(--text);font-weight:600}
+#budget,#treeStats,#trafficStats {margin-top:14px}
+#buffer {display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.slot {text-align:center;font:13px/2 Consolas,monospace;border-radius:6px;background:var(--soft);color:var(--mint);border:1px solid var(--line)}
+.slot small {height:18px;line-height:1;color:var(--gold);font-size:10px}
+.grow {flex:2}
+dialog {width:min(680px,96vw);max-height:85vh;padding:22px;color:var(--text);overflow:auto}
+dialog::backdrop {background:#070b13bb;backdrop-filter:blur(4px)}
+#table {overflow:auto;margin-top:16px}
+table {width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+td,th {padding:11px 9px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th {color:var(--dim);font-weight:500}
+td:last-child {overflow-wrap:anywhere}
+td.bar-cell {background:linear-gradient(90deg,#26534c var(--pct),transparent 0)}
+#table p {font-size:13px;color:var(--dim)}
+#notice {position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;
+  width:max-content;max-width:90vw;background:#223046;border:1px solid #415470;border-radius:11px;
+  box-shadow:0 4px 24px #0006;font-size:14px;padding:13px 20px}
+@media (min-width:901px) and (max-height:850px) {
+  .bar {height:60px}
+  nav {margin:12px 0}
+  aside {padding:16px 18px}
+  .choice {padding:8px 11px}
+  .canvas {min-height:348px}
+  .output {padding:14px 18px}
+  aside .row,aside section>label,.wide,h2,#explain {margin-top:12px}
+  #explain {padding-top:12px}
+}
+@media(max-width:1080px) {
+  .bar,main {width:96%}
+  .workspace {grid-template-columns:minmax(0,1fr) 305px;gap:12px}
+  aside {padding:16px}
+  nav button {padding:10px}
+  .output {padding:14px}
+}
+@media(max-width:900px) {
+  .workspace {grid-template-columns:1fr}
+  .bar {height:60px;gap:5px}
+  nav {gap:4px;margin:12px 0;flex-wrap:wrap}
+  nav button {flex:1;padding:10px 5px;white-space:nowrap;font-size:13px;gap:6px}
+  nav .spacer {display:none}
+  .canvas {min-height:395px}
+  #choices {grid-template-columns:1fr 1fr}
+  .choice {padding:10px;gap:8px}
+  #choices .score {font-size:12px}
+  #explain {margin-top:14px}
+  .brand {font-size:20px;padding-right:10px;gap:6px}
+  .brand svg {width:26px}
+  .history {padding-right:5px;margin-right:2px}
+  .bar button {padding:8px}
+}
+@media(max-width:680px) {
+  .bar,main {width:calc(100% - 24px)}
+  nav {display:grid;grid-template-columns:repeat(3,1fr)}
+  .bar>button span,.choice>.ico {display:none}
+  .canvas-head {left:12px;right:12px;top:12px;gap:4px}
+  #count {font-size:12px}
+  #labels button {font-size:12px;padding:6px 8px}
+  .canvas {min-height:360px}
+  #drawing {inset:54px 0 48px}
+  #legend {left:12px;bottom:9px;font-size:11px;gap:4px 10px;min-height:24px}
+  #legend b {width:7px;height:7px}
+  #timeline {gap:4px}
+  #step {margin:0 4px}
+  #speed {width:60px;padding:7px 2px}
+  #result {margin:8px 0}
+  #metrics {font-size:12px}
+  .output .row {gap:3px}
+  .history {border:none;gap:0;padding:0}
+  .brand {border:0;padding:0;margin:0}
+  .project {position:static}
+  #presets {left:12px;top:54px}
+  aside input,aside select {font-size:16px}
+  .choice {flex-wrap:wrap}
+  .choice .score {width:100%;margin:0}
+}
+@media(max-width:470px) {
+  .bar {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:2px}
+  .bar .spacer {display:none}
+  .bar button,#examples,.history button {padding:6px;gap:3px;font-size:12px}
+  .brand {font-size:17px}
+  .brand svg {width:22px}
+  #count {max-width:65px;line-height:1.35}
+  #count em {display:none}
+  #count span {display:block;white-space:nowrap}
+  #ends select {font-size:14px;padding-inline:6px}
+  nav button {font-size:12px;gap:4px}
+  .ico {width:16px;height:16px}
+  #timeline button {padding:7px}
+  #detail {font-size:12px}
+  .chip {padding:3px 8px;min-width:26px}
+  .chipset {gap:5px}
+  aside {padding:14px}
+  .choice {font-size:13px}
+  #edit .ico {display:none}
+  .canvas-head>button {padding:7px}
+}
+@media(max-width:360px) {
+  #ends select {font-size:13px}
+  #choices {grid-template-columns:1fr}
+  .choice .score {width:auto;margin-left:auto}
+  #count {font-size:11px}
+  nav .ico {display:none}
+  .brand svg {display:none}
+  #drawing {inset-inline:0}
+}
+@media(prefers-reduced-motion:reduce) {* {transition:none!important}}
 
 </style>
-  </head>
-  <body>
-    <header>
-      <div class="flex">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="#62ecc4">
-          <path d="M6 22L15 6L26 23L6 22" stroke="#62ecc4" stroke-width="2.7" fill="none" />
-          <circle cx="6" cy="22" r="5" />
-          <circle cx="15" cy="6" r="5" />
-          <circle cx="26" cy="23" r="5" /></svg
-        ><strong>NetSim</strong><small>Network simulator</small>
+</head>
+<body>
+  <header><div class="bar">
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 25 16 6l14 20L6 25m10-19 2 20" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="6" cy="25" r="5"/><circle cx="16" cy="6" r="5"/><circle cx="30" cy="26" r="5"/></svg>NetSim</div>
+    <div class="project">
+      <button id="examples" aria-label="Load example network"><span id="projectName">Campus network</span><i data-i="down"></i></button>
+      <div id="presets" hidden>
+        <button id="campus">Campus network<small>7 buildings · 11 links</small></button>
+        <button id="demo">Classic demo<small>5 devices · 7 links</small></button>
+        <button id="branch">Branch offices<small>Try a link failure</small></button>
       </div>
-      <div class="flex">
-        <button id="openFile" data-icon="open">Open</button
-        ><input type="file" id="file" accept=".json" hidden /><button id="save" data-icon="save">
-          Save
-        </button>
-      </div>
-    </header>
-    <main>
-      <div class="spread top">
-        <div class="flex">
-          <h1>Network topology</h1>
-          <span class="tag">Undirected</span>
-        </div>
-        <div class="flex tools">
-          <button id="undo" title="Undo edit" aria-label="Undo" data-icon="undo"></button
-          ><button id="redo" title="Redo edit" aria-label="Redo" data-icon="redo"></button
-          ><button id="list" data-icon="list">Adjacency list</button
-          ><button id="demo" data-icon="reset">Demo</button
-          ><button id="clear" class="flat danger" data-icon="trash">Clear</button>
-        </div>
-      </div>
-      <div class="grid">
-        <section class="box">
-          <div class="surface">
-            <svg id="graph" aria-label="Interactive device network"></svg>
-            <div class="overlay" id="count"></div>
-            <div class="legend"><span>Highlighted</span><span>Link latency (ms)</span></div>
-            <button
-              id="fit"
-              title="Reset device layout"
-              aria-label="Reset device layout"
-              data-icon="fit"
-            ></button>
+    </div>
+    <div class="spacer"></div>
+    <div class="history">
+      <button id="undo" aria-label="Undo" title="Undo"><i data-i="undo"></i></button>
+      <button id="redo" aria-label="Redo" title="Redo"><i data-i="redo"></i></button>
+    </div>
+    <input id="file" type="file" accept=".json" hidden>
+    <button id="openFile" aria-label="Open network"><i data-i="open"></i><span>Open</span></button>
+    <button id="save" aria-label="Save network"><i data-i="save"></i><span>Save</span></button>
+  </div></header>
+  <main>
+    <nav aria-label="Workspace">
+      <button data-page="routes"><i data-i="route"></i>Routes</button>
+      <button data-page="plan"><i data-i="tree"></i>Planning</button>
+      <button data-page="traffic"><i data-i="box"></i>Packets</button>
+      <button data-page="trees"><i data-i="branch"></i>Trees</button>
+      <button data-page="analysis"><i data-i="chart"></i>Analysis</button>
+      <div class="spacer"></div>
+      <button data-page="edit" id="edit"><i data-i="edit"></i>Edit network</button>
+    </nav>
+    <div class="workspace">
+      <article>
+        <div class="canvas">
+          <div class="canvas-head">
+            <div id="count"></div>
+            <div class="spacer"></div>
+            <div class="switch" id="labels"><button id="latency">Latency</button><button id="costs">Cost</button></div>
+            <button id="list" aria-label="Adjacency list" title="Adjacency list"><i data-i="list"></i></button>
+            <button id="fit" aria-label="Reset positions" title="Reset positions"><i data-i="fit"></i></button>
           </div>
-          <div class="bottom" aria-live="polite">
-            <h3 id="resultTitle"></h3>
-            <div class="spread">
-              <strong id="result"></strong><button id="replay" data-icon="reset">Replay</button>
-            </div>
-            <p id="detail"></p>
+          <div id="drawing"><svg id="graph" role="img" aria-label="Interactive network"></svg></div>
+          <div id="legend"></div>
+        </div>
+        <section class="output">
+          <div class="row wrap"><div class="eyebrow" id="title"></div><div class="spacer"></div><span id="metrics"></span></div>
+          <div id="result" aria-live="polite"></div>
+          <div id="timeline">
+            <button id="prev" title="Previous step" aria-label="Previous step"><i data-i="prev"></i></button>
+            <button id="play" aria-label="Play"></button>
+            <button id="next" title="Next step" aria-label="Next step"><i data-i="next"></i></button>
+            <input type="range" id="step" aria-label="Execution step" min="0" max="1" value="0">
+            <span id="progress"></span>
+            <select id="speed" aria-label="Playback speed"><option value="1300">0.5×</option><option value="650" selected>1×</option><option value="325">2×</option><option value="162">4×</option></select>
           </div>
+          <div id="detail"></div>
         </section>
-        <aside>
-          <nav>
-            <button class="active">Traverse</button><button>Edit</button><button>Analyze</button>
-          </nav>
-          <section id="routes">
-            <h3>Algorithm</h3>
-            <button class="choice active" id="bfs">
-              <i></i><span>Breadth-first search<small>BFS · Fewest hops</small></span>
-            </button>
-            <button class="choice" id="dfs">
-              <i></i><span>Depth-first search<small>DFS · Reachable devices</small></span>
-            </button>
-          </section>
-          <div id="ends" class="pair">
-            <label>From<select id="a"></select></label
-            ><button id="swap" data-icon="swap" aria-label="Swap endpoints"></button
-            ><label id="to">To<select id="b"></select></label>
+      </article>
+      <aside>
+        <h1 id="panelTitle">Route finder</h1>
+        <div id="ends" class="row">
+          <label>From<select id="a"></select></label>
+          <button id="swap" aria-label="Swap endpoints"><i data-i="swap"></i></button>
+          <label id="to">To<select id="b"></select></label>
+        </div>
+        <section id="routes">
+          <h2>Routing objective</h2>
+          <div id="choices"></div>
+          <label>Simulate a link outage<select id="outage"></select></label>
+          <div id="impact"></div>
+        </section>
+        <section id="plan" hidden>
+          <h2>Minimum spanning tree</h2>
+          <div class="switch"><button id="prim">Prim</button><button id="kruskal">Kruskal</button></div>
+          <div id="budget"></div>
+          <button id="bill" class="wide"><i data-i="list"></i>View selected links</button>
+          <button id="scan" class="wide">Check single failures</button>
+        </section>
+        <section id="traffic" hidden>
+          <label>Packets to send<input type="number" min="1" max="40" id="quantity" value="12"></label>
+          <div class="row">
+            <label>Arrivals / ms<input type="number" min="1" max="8" id="burst" value="3"></label>
+            <label>Buffer slots<input type="number" min="1" max="12" id="capacity" value="5"></label>
           </div>
-          <section id="runPanel">
-            <label
-              >Playback speed<select id="speed">
-                <option value="950">0.5×</option>
-                <option value="470" selected>1×</option>
-                <option value="235">2×</option>
-              </select></label
-            >
-            <button class="wide primary" id="run" data-icon="play">Run traversal</button>
-            <div class="note" id="explain"></div>
-          </section>
-          <section id="editPanel" hidden>
-            <div class="pair">
-              <label
-                >Latency (ms)<input id="ms" type="number" min="0" max="99999" value="2" /></label
-              ><label>Cost<input id="cost" type="number" min="0" max="99999" value="1" /></label>
-            </div>
-            <div class="row">
-              <button class="primary" id="addLink">Add link</button
-              ><button id="cut">Cut link</button>
-            </div>
-            <div class="note">
-              <h3>Devices</h3>
-              <div class="pair">
-                <label>Device ID<select id="device"></select></label
-                ><button id="addNode">Add</button
-                ><button id="removeNode" class="danger">Remove</button>
-              </div>
-              Removing a device also removes its links. Undo restores both.
-            </div>
-          </section>
-          <section id="analysis" hidden>
-            <h2>Sort links by cost</h2>
-            <div class="row">
-              <button id="merge">Merge sort</button><button id="quick">Quick sort</button>
-            </div>
-            <div class="note">
-              <h2>Rank by latency</h2>
-              <div class="pair">
-                <label>Rank (k)<input type="number" id="k" min="1" value="3" /></label>
-              </div>
-              <button id="selectK" class="primary wide">Run Quickselect</button>
-              <p style="margin-top: 12px">
-                Rank 1 gives the lowest latency. Equal values occupy separate ranks.
-              </p>
-            </div>
-          </section>
-        </aside>
-      </div>
-      <footer class="spread">
-        <span>Drag devices to rearrange the network.</span
-        ><span id="status">Starting C++ engine…</span>
-      </footer>
-    </main>
-    <dialog id="modal">
-      <div class="spread">
-        <h2 id="heading"></h2>
-        <button id="dismiss">Close</button>
-      </div>
-      <div id="table"></div>
-    </dialog>
-    <script>
+          <h2>Circular queue</h2><div id="buffer"></div><div id="trafficStats"></div>
+        </section>
+        <section id="trees" hidden>
+          <label>Device index<select id="kind"><option>Binary search tree</option><option>AVL tree</option><option>Red-black tree</option></select></label>
+          <label>Insertion order<input id="order" maxlength="26" spellcheck="false" autocomplete="off"></label>
+          <div class="row"><button id="sortKeys">A to Z</button><button id="shuffle">Shuffle</button></div>
+          <label>Look up device<select id="key"></select></label>
+          <div id="treeStats"></div>
+        </section>
+        <section id="analysis" hidden>
+          <h2>Link costs</h2>
+          <div class="row"><button id="merge">Merge sort</button><button id="quick">Quick sort</button></div>
+          <label>Latency rank (k)<input type="number" min="1" id="k" value="3"></label>
+          <button id="selectK" class="wide">Run Quickselect</button>
+          <h2>Inspect network</h2>
+          <button id="hash" class="wide">Hash buckets</button>
+          <button id="adj" class="wide">Adjacency list</button>
+          <button id="bench" class="primary wide"><i data-i="chart"></i>Benchmark algorithms</button>
+        </section>
+        <section id="editPanel" hidden>
+          <div class="row">
+            <label>Latency (ms)<input type="number" id="ms" min="0" max="2147483647" value="2"></label>
+            <label>Cost<input type="number" id="cost" min="0" max="2147483647" value="1"></label>
+          </div>
+          <div class="row"><button id="addLink" class="primary">Add link</button><button id="cut">Cut link</button></div>
+          <h2>Devices</h2>
+          <div class="row"><label>Device<select id="device"></select></label><label class="grow">Location name<input id="location" maxlength="20" placeholder="Optional"></label></div>
+          <div class="row"><button id="addNode">Add</button><button id="removeNode">Remove</button></div>
+          <button id="clear" class="danger wide"><i data-i="trash"></i>Clear network</button>
+        </section>
+        <button id="run" class="primary wide"></button>
+        <div id="explain"></div>
+      </aside>
+    </div>
+    <footer><span id="hint">Drag devices to rearrange the network.</span><span id="status">Starting C++ engine…</span></footer>
+  </main>
+  <dialog id="modal" aria-labelledby="heading">
+    <div class="row"><h1 id="heading"></h1><div class="spacer"></div><button id="dismiss" aria-label="Close"><i data-i="close"></i></button></div>
+    <div id="table"></div>
+  </dialog>
+  <div id="notice" role="status" hidden></div>
+  <script>
 // Generated WebAssembly, rebuild from cpp/web/Bridge.cpp.
-const binary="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CyAAIAJqIgBBADoAASAAIAE6AAALXgECfyAAQgA3AgBBACECIABBCGpBADYCACABQaABaiEDA0ACQCADIAJqLQAARQ0AIAAgAkHBAGrAEJWAgIAACyACQQFqIgJBGkcNAAsgAEEMaiABQSxqEJeAgIAAGgtRAQF/IABCADcCACAAQQA2AggCQCABKAIEIgIgASgCACIBRg0AIAAgAiABayICQQxtEJiAgIAAIAAgACgCBCABIAIQi4CAgAAgAmo2AgQLIAALQQEBfwJAIAFB1qrVqgFJDQAQgoCAgAAACyAAIABBCGogARCbgICAACICNgIEIAAgAjYCACAAIAIgAUEMbGo2AggL+wIBBX8jgICAgABBEGsiAiSAgICAAEEAIQMgAkEIakEANgIAIAJCADcDAANAAkAgACADakGgAWotAABFDQAgAiADQcEAasAQlYCAgAALIANBAWoiA0EaRw0ACwJAIAIoAgQgAi0AACIDQQF2IANBAXEiAxsiBEUNACACKAIIIAJBAXIgAxshAwNAIAAgAywAABCRgICAABogA0EBaiEDIARBf2oiBA0ACwsgAhC7gICAABoCQCABKAIEIAEtAAAiA0EBdiADQQFxIgMbIgRFDQAgASgCCCABQQFqIAMbIQMDQAJAIAAgAy0AACIFwCIGEI6AgIAARQ0AIAAgBUG/f2pBfyAGQb9/akH/AXFBGkkbakGgAWpBAToAAAsgA0EBaiEDIARBf2oiBA0ACwsCQCABKAIMIgMgAUEQaigCACIERg0AA0AgACADLAAAIAMsAAEgAygCBCADKAIIEJqAgIAAGiADQQxqIgMgBEcNAAsLIAJBEGokgICAgAAL3wUBBX9BACEFAkACQCAAIAFB/wFxIgZBC3BBAnRqKAIAIgdFDQACQANAIActAAAgBkYNASAHKAIIIgcNAAwCCwtBACEFIAcoAgRBAEgNACAAIAJB/wFxIgZBC3BBAnRqKAIAIgdFDQACQANAIActAAAgBkYNASAHKAIIIgcNAAwCCwtBACEFIAcoAgRBAEgNACABIAJGDQAgBCADckEASA0AIAJB/wFxQb9/akF/IAJBv39qQf8BcUEaSRshBgJAIAAgAUH/AXFBv39qQX8gAUG/f2pB/wFxQRpJGyIIQQJ0akE4aiIJKAIAIgVFDQAgBSEHAkADQCAHKAIAIAZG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IAUtAABBwQBqwBCVgICAACAFQXxqIQUgBkF/aiIGQX9HDQAMAgsLIAAgAjoAASAAQQI6AAAgAEECakEAOgAACyAEQdACaiSAgICAAAtfAQF/IAIgAWpBAToAACADIAFBwQBqwBCVgICAAAJAIAAgAUECdGpBOGooAgAiAUUNAANAAkAgAiABKAIAIgRqLQAADQAgACAEIAIgAxCggICAAAsgASgCDCIBDQALCwu6AQEDfyOAgICAAEEgayIDJICAgIAAIABCADcCACADQRhqQQA7AQAgA0EQakIANwMAIABBCGpBADYCACADQgA3AwggA0IANwMAAkAgASACQf8BcSIEQQtwQQJ0aigCACIFRQ0AAkADQCAFLQAAIARGDQEgBSgCCCIFDQAMAgsLIAUoAgRBAEgNACABIAJB/wFxQb9/akF/IAJBv39qQf8BcUEaSRsgAyAAEKCAgIAACyADQSBqJICAgIAAC28BAn8jgICAgABBEGsiASSAgICAACAAIAFBBGogACgCBCAAKAIAa0EMbRCjgICAACICQQAgACgCBCAAKAIAa0EMbRCkgICAAAJAIAIoAgAiAEUNACACIAA2AgQgABCJgICAAAsgAUEQaiSAgICAAAtOACAAQQA2AgggAEIANwIAAkAgAUUNACAAIAEQmICAgAAgACAAKAIEQQAgAUEMbEF0aiIBIAFBDHBrQQxqIgEQhYCAgAAgAWo2AgQLIAALugIBCX8CQCADIAJrIgRBAkgNACAAIAEgAiADIAJqQQJtIgUQpICAgAAgACABIAUgAxCkgICAACADIAJMIgYNACACQQxsIQcgAiEIIAUhCSACIQoDQAJAAkACQCAKIAVIDQAgACgCACELDAELIAAoAgAhCwJAIAkgA0YNACALIApBDGxqKAIIIAsgCUEMbGooAghKDQELIAsgCkEMbGohCyAKQQFqIQoMAQsgCyAJQQxsaiELIAlBAWohCQsgASgCACAHaiIMIAspAgA3AgAgDEEIaiALQQhqKAIANgIAIAdBDGohByADIAhBAWoiCEcNAAsgBg0AIAJBDGwhBwNAIAAoAgAgB2oiCyABKAIAIAdqIgkpAgA3AgAgC0EIaiAJQQhqKAIANgIAIAdBDGohByAEQX9qIgQNAAsLCzoBAX8CQCABIAJODQADQCAAIAEgACABIAJBABCmgICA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akEBOgAAQQEPCyAGIAHAIALAIAMgBBCagICAACEFCyAFDwsQgoCAgAAAC8ACAwJ/AX4BfyOAgICAAEEgayIAJICAgIAAIABBCGpBgIuAiAAQloCAgAACQEEALQDEjICIAEEBcUUNAEEAKALMjICIABCJgICAAAtBACAAKQIINwLEjICIAEEAIABBEGooAgA2AsyMgIgAIABBADsBCAJAQQAoAtCMgIgAIgFFDQBBACABNgLUjICIACABEImAgIAAC0EAIAAoAhQ2AtCMgIgAIABBGGopAgAhAiAAQRxqQQA2AgBBACACNwLUjICIACAAQgA3AhQgAEEIahC7gICAABoCQEHQjICIAEHcjICIAEYNAEHcjICIAEEAKALQjICIACIBQQAoAtSMgIgAIgMgAyABa0EMbRCzgICAAAtBAC0AxIyAiAAhAUEAKALMjICIACEDIABBIGokgICAgAAgA0HFjICIACABQQFxGwvGAgEDfwJAIAAoAggiBCAAKAIAIgVrQQxtIANJDQACQCAAKAIEIgYgBWsiBEEMbSADTw0AIAEgBGohAwJAIAYgBUYNACAFIAEgBBCLgICAABogACgCBCEFCyACIANrIQECQCACIANGDQAgBSADIAEQi4CAgAAaCyAAIAUgAWo2AgQPCyACIAFrIQMCQCACIAFGDQAgBSABIAMQi4CAgAAaCyAAIAUgA2o2AgQPCwJAIAVFDQAgACAFNgIEIAUQiYCAgABBACEEIABBADYCCCAAQgA3AgALAkAgA0HWqtWqAU8NACAAIARBDG0iBUEBdCIEIAMgBCADSxtB1arVqgEgBUGq1arVAEkbEJiAgIAAIAIgAWshBSAAKAIEIQMCQCACIAFGDQAgAyABIAUQi4CAgAAaCyAAIAMgBWo2AgQPCxCCgICAAAAL/AICAn8BfiOAgICAAEEwayICJICAgIAAIAJBGGpBgIuAiAAQloCAgAACQEEAKALcjICIACIDRQ0AQQAgAzYC4IyAiAAgAxCJgICAAAtBACACKAIkNgLcjICIACACQShqKQIAIQQgAkEsakEANgIAQQAgBDcC4IyAiAAgAkIANwIkIAJBGGoQu4CAgAAaAkACQAJAAkACQCAAQX9qDgMAAQIDC0HcjICIABCigICAAAwCC0HcjICIAEEAQQAoAuCMgIgAQQAoAtyMgIgAa0EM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";
+const binary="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IAAbIAEoAgw2AgAgARCJgICAAAtvAQN/QQAhAQNAIAAgAUECdGpBOGohAgJAA0AgAigCACIDRQ0BIAIgAygCDDYCACADEImAgIAADAALCyABQQFqIgFBGkcNAAsCQCAAKAIsIgNFDQAgAEEwaiADNgIAIAMQiYCAgAALIAAQkICAgAALlAEBAn8CQAJAAkACQCAALQAAIgJBAXENAEEKIQMgAkEURg0BIAAgAkECajoAACAAQQFqIQAgAkEBdiECDAMLIAAoAgQiAiAAKAIAQX5xQX9qIgNHDQELIAAgA0EBIAMgA0EAQQAQ6YCAgAAgAyECCyAAIAJBAWo2AgQgACgCCCEACyAAIAJqIgBBADoAASAAIAE6AAALXgECfyAAQgA3AgBBACECIABBCGpBADYCACABQaABaiEDA0ACQCADIAJqLQAARQ0AIAAgAkHBAGrAEJWAgIAACyACQQFqIgJBGkcNAAsgAEEMaiABQSxqEJeAgIAAGgtRAQF/IABCADcCACAAQQA2AggCQCABKAIEIgIgASgCACIBRg0AIAAgAiABayICQQxtEJiAgIAAIAAgACgCBCABIAIQi4CAgAAgAmo2AgQLIAALQQEBfwJAIAFB1qrVqgFJDQAQgoCAgAAACyAAIABBCGogARCbgICAACICNgIEIAAgAjYCACAAIAIgAUEMbGo2AggL+wIBBX8jgICAgABBEGsiAiSAgICAAEEAIQMgAkEIakEANgIAIAJCADcDAANAAkAgACADakGgAWotAABFDQAgAiADQcEAasAQlYCAgAALIANBAWoiA0EaRw0ACwJAIAIoAgQgAi0AACIDQQF2IANBAXEiAxsiBEUNACACKAIIIAJBAXIgAxshAwNAIAAgAywAABCRgICAABogA0EBaiEDIARBf2oiBA0ACwsgAhDogICAABoCQCABKAIEIAEtAAAiA0EBdiADQQFxIgMbIgRFDQAgASgCCCABQQFqIAMbIQMDQAJAIAAgAy0AACIFwCIGEI6AgIAARQ0AIAAgBUG/f2pBfyAGQb9/akH/AXFBGkkbakGgAWpBAToAAAsgA0EBaiEDIARBf2oiBA0ACwsCQCABKAIMIgMgAUEQaigCACIERg0AA0AgACADLAAAIAMsAAEgAygCBCADKAIIEJqAgIAAGiADQQxqIgMgBEcNAAsLIAJBEGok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HDcCHCAEIAFBJGoiBSgCADYCACAFQQA2AgAgAUIANwIcIANBKGohAQwBCyADIAAoAgAiBWsiBkEobSIHQQFqIgNB58yZM08NASACQRxqIABBCGoiCDYCACACIAggBCAFa0EobSIEQQF0IgUgAyAFIANLG0HmzJkzIARBs+bMGUkbIgQQo4CAgAAiAzYCDCACIAMgBEEobGo2AhggAiADIAZqIgQ2AhAgBEEIaiABQQhqKQMANwMAIAQgASkDADcDACADIAdBKGxqIgNBGGogAUEYaiIFKAIANgIAIAMgASkDEDcDECABQgA3AxAgBUEANgIAIANCADcCHCADQSRqIgVBADYCACADIAEpAhw3AhwgBSABQSRqIgMoAgA2AgAgA0EANgIAIAFCADcCHCACIARBKGo2AhQgACACQQxqEKSAgIAAIAAoAgQhASACQQxqEKWAgIAAGgsgACABNgIEIAJBIGokgICAgAAPCxCCgICAAAALPQACQAJAIAFB58yZM08NACABQShsIgFBASABQQFLGxCIgICAACIBRQ0BIAEPCxDqgICAAAALEIKAgIAAAAusAgEIfyABKAIEIQICQAJAIAAoAgQiAyAAKAIAIgRHDQAgAiEFDAELA0AgAkFYaiIFIANBWGoiBikDADcDACAFQQhqIAZBCGopAwA3AwAgAkFoaiIHQQhqIANBaGoiCEEIaiIJKAIANgIAIAcgCCkDADcDACAIQgA3AwAgCUEANgIAIAJBdGoiCEIANwIAIAJBfGoiAkEANgIAIAggA0F0aiIHKQIANwIAIAIgA0F8aiIDKAIANgIAIANBADYCACAHQgA3AgAgBSECIAYhAyAGIARHDQALCyABIAU2AgQgACgCACECIAAgBTYCACABIAI2AgQgACgCBCECIAAgASgCCDYCBCABIAI2AgggACgCCCECIAAgASgCDDYCCCABIAI2AgwgASABKAIENgIACygBAX8gACAAKAIEEOyAgIAAAkAgACgCACIBRQ0AIAEQiYCAgAALIAALpwMBBH8jgICAgABBMGsiBiSAgICAACACIAFqQQE6AAACQAJAIAUoAgQgBS0AACIHQQF2IAdBAXEiBxsiCA0AQX8hCAwBCyAFKAIIIAVBAWogBxsgCGpBf2osAABBv39qIQgLIAUgAUHBAGrAIgcQlYCAgAACQCAERQ0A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IAI2AgBBACEEIABB6ABqIgUgACgCAEECdGpBADYCACAFIAMoAgBBAnRqIAE2AgAgBSACQQJ0akF/NgIAAkAgACgC0AEiBkECSA0AIAAoAtgBIQcgACgC1AEhA0EBIQhBACEBA0AgASEJAkACQCAEQQJqIgEgBkgNACAIIQEMAQsCQAJAIAMgACABQQJ0aigCACIEQQN0aikDACIKIAMgACAIQQJ0aigCACIGQQN0aikDACILUQ0AIAogC1MhBAwBCwJAIAcgBEECdGooAgAiDCAHIAZBAnRqKAIAIg1GDQAgDCANSCEEDAELIAQgBkghBAsgASAIIAQbIQELAkACQCADIAAgAUECdGoiCCgCACIGQQN0aikDACIKIAMgACAJQQJ0aiIEKAIAIgxBA3RqKQMAIgtRDQAgCiALUw0BDAMLAkAgByAGQQJ0aigCACINIAcgDEECdGooAgAiDkYNACANIA5IDQEMAwsgBiAMTg0CCyAEIAY2AgAgCCAMNgIAIAUgBCgCAEECdGogCTYCACAFIAgoAgBBAnRqIAE2AgAgAUEBdCIEQQFyIgggACgC0AEiBkgNAAsLIAILVwECfyAAQgA3AgBBACECIABBCGpBADYCAAJAIAEoAtABQQFIDQAgASEDA0AgACADLQAAQcEAasAQlYCAgAAgA0EEaiEDIAJBAWoiAiABKALQAUgNAAsLCz4AAkACQCABQYCAgIACTw0AIAFBA3QiAUEBIAFBAUsbEIiAgIAAIgFFDQEgAQ8LEOqAgIAAAAsQgoCAgAAAC4cCAQN/I4CAgIAAQdABayICJICAgIAAIABCADcDEEEAIQMgAEEANgIIIABCADcDACAAIAEoAgQgAS0AACIEQQF2IARBAXEbNgIYIAFBDGoQqICAgAAgAkHoAGpBAEHoABCFgICAABogAiEEA0AgBCADNgIAIARBBGohBCADQQFqIgNBGkcNAAsCQCABKAIMIgMgAUEQaigCACIERg0AA0ACQCACIAMsAABBv39qIAMsAAFBv39qELSAgIAARQ0AIAAgAxC1gICAACAAIAAoAhhBf2oiATYCGCABQQFGDQIgA0EMaiIDIARHDQEMAgsgA0EMaiIDIARHDQALCyACQdABaiSAgICAAAuDAQEDfwJAIAAgARC2gICAACIBIAAgAhC2gICAACICRg0AIAAgASACIABB6ABqIgMgAUECdGooAgAgAyACQQJ0aigCAEgiBBtBAnQiBWogAiABIAQbIgA2AgAgAyAAQQJ0aiIAKAIAIgQgAyAFaigCAEcNACAAIARBAWo2AgALIAEgAkcL4QIBBX8CQAJAAkAgACgCBCICIAAoAggiA08NACACIAEpAgA3AgAgAkEIaiABQQhqKAIANgIAIAJBDGohBAwBCyACIAAoAgAiBWtBDG0iBEEBaiICQdaq1aoBTw0BAkACQCADIAVrQQxtIgNBAXQiBSACIAUgAksbQdWq1aoBIANBqtWq1QBJGyIFDQBBACECDAELIABBCGogBRCbgICAACECCyACIARBDGxqIgMgASkCADcCACADQQhqIAFBCGooAgA2AgAgAiAFQQxsaiEGIANBDGohBAJAIAAoAgQiAiAAKAIAIgVGDQADQCADQXRqIgMgAkF0aiICKQIANwIAIANBCGogAkEIaigCADYCACACIAVHDQALIAAoAgAhAgsgACAGNgIIIAAgBDYCBCAAIAM2AgAgAkUNACACEImAgIAACyAAIAQ2AgQgACAAKQMQIAE0Agh8NwMQDwsQgoCAgAAACy4BAn8CQCAAIAFBAnRqIgIoAgAiAyABRg0AIAIgACADELaAgIAAIgE2AgALIAELwgYCC38BfiOAgICAAEHABGsiAiSAgICAAEEAIQMgAEEANgIYIABCADcDECAAQQA2AgggAEIANwMAIAJBuARqQQA7AQAgAkGwBGpCADcDACACQgA3A6gEIAJCADcDoAQgAkEQakEAQbgCEIWAgIAAGgNAIAJB0AJqIANqQv///////////wA3AwAgA0EIaiIDQdABRw0AC0EAIQMgAkEIakEANgIAIAJCADcDACABQaABaiEEA0ACQCAEIANqLQAARQ0AIAIgA0HBAGrAEJWAgIAACyADQQFqIgNBGkcNAAsCQCACKAIEIgUgAi0AACIGQQF2IAZBAXEiAxsiBEUNACACKAIIIgcgAkEBciIIIAMbIgkgBGohCgNAAkAgAkGgBGogCSwAAEG/f2oiA2otAAANACACQdACaiADQQN0akIANwMAIAAgACgCGEEBajYCGCAFIAZB/gFxQQF2IAZBAXEiAxsiBEUNACAHIAggAxsiAyAEaiELA0BBfyEMA0ACQCACQaAEaiADLAAAQb9/aiIEai0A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IAAoAgQiBiAFayIEQQxtIANPDQAgASAEaiEDAkAgBiAFRg0AIAUgASAEEIuAgIAAGiAAKAIEIQULIAIgA2shAQJAIAIgA0YNACAFIAMgARCLgICAABoLIAAgBSABajYCBA8LIAIgAWshAwJAIAIgAUYNACAFIAEgAxCLgICAABoLIAAgBSADajYCBA8LAkAgBUUNACAAIAU2AgQgBRCJgICAAEEAIQQgAEEANgIIIABCADcCAAsCQCADQdaq1aoBTw0AIAAgBEEMbSIFQQF0IgQgAyAEIANLG0HVqtWqASAFQarVqtUASRsQmICAgAAgAiABayEFIAAoAgQhAwJAIAIgAUYNACADIAEgBRCLgICAABoLIAAgAyAFajYCBA8LEIKAgIAAAAtiAQF/AkBBACgC4IyAiABBACgC3IyAiAAiAmtBDG0gAE0NACACIABBDGxqIQACQAJAAkAgAQ4CAAECCyAALAAADwsgACwAAQ8LIABBBEEIIAFBAkYbaigCAA8LEIKAgIAAAAvmAwEBfyOAgICAAEEQayIDJICAgIAAAkACQAJAAkAgAA4DAAECAwsgA0EEakGAi4CIACABwCACwEEAEJ+AgIAAAkBBAC0A6IyAiABBAXFFDQBBACgC8IyAiAAQiYCAgAALQQAgAykCBDcC6IyAiABBACADQQxqKAIANgLwjICIACADQQA7AQQgA0EEahDogICAABoMAgsgA0EEakGAi4CIACABwEEAEKeAgIAAAkBBAC0A6IyAiABBAXFFDQBBACgC8IyAiAAQiYCAgAALQQAgAykCBDcC6IyAiABBACADQQxqKAIANgLwjICIACADQQA7AQQgA0EEahDogICAABoMAQsCQAJAQQAtAOiMgIgAQQFxRQ0AQQAoAvCMgIgAQQA6AABBAEEANgLsjICIAAwBC0EAQQA7AeiMgIgACyABQf8BcSIBQQtwQQJ0QYCLgIgAaigCACIARQ0AAkADQCAALQAAIAFGDQEgACgCCCIADQAMAgsLIAAoAgQiAEEASA0AIABBAnRBuIuAiABqKAIAIgBFDQADQEHojICIACAALQAAQcEAasAQlYCAgAAgACgCDCIADQALC0EALQDojICIACEAQQAoAvCMgIgAIQEgA0EQaiSAgICAACABQemMgIgAIABBAXEbCxcAQYCLgIgAQeiMgIgAQQAQnoCAgAC5C6oBAQJ/I4CAgIAAQRBrIgEkgICAgAAgAUEEakGAi4CIACAAEMyAgIAAAkBBAC0A6IyAiABBAXFFDQBBACgC8IyAiAAQiYCAgAALQQAgASkCBDcC6IyAiABBACABQQxqKAIANgLwjICIACABQQA7AQQgAUEEahDogICAABpBAC0A6IyAiAAhAEEAKALwjICIACECIAFBEGokgICAgAAgAkHpjICIACAAQQFxGwtGACAAQgA3AgAgAEEIakEANgIAAkAgAkEKSw0AIAEgAkECdGooAgAiAkUNAANAIAAgAiwAABCVgICAACACKAIIIgINAAsLCzYBAX8jgICAgABBEGsiASSAgICAACABQfiMgIgANgIMIAFBDGoQzoCAgAAgAUEQaiSAgICAAAsuAQJ/AkAgACgCACIBKAIAIgJFDQAgASACEKCAgIAAIAAoAgAoAgAQiYCAgAALCw8AQYSNgIgAEJSAgIAAGguoAQECfyOAgICAAEEgayICJICAgIAAQQAhA0EAQQA6AMCOgIgAAkAgAEUNACABRQ0AIAJBCGpBgIuAiAAQloCAgABBhI2AiAAgAkEIahCZgICAAAJAIAIoAhQiA0UNACACQRhqIAM2AgAgAxCJgICAAAsgAkEIahDogICAABpBAEGEjYCIACAAwCABwBCSgICAACIDOgDAjoCIAAsgAkEgaiSAgICAACADC44EAQJ/I4CAgIAAQRBrIgQkgICAgABB+IyAiABBACgC+IyAiAAQoICAgABB+IyAiABBACADGyEDQYSNgIgAQYCLgIgAQQAtAMCOgIgAGyEFAkACQAJAAkACQCAADgQAAQICAwsgBEEEaiAFIAHAIALAIAMQn4CAgAACQEEALQDojICIAEEBcUUNAEEAKALwjICIABCJgICAAAtBACAEKQIENwLojICIAEEAIARBDGooAgA2AvCMgIgAIARBADsBBCAEQQRqEOiAgIAAGgwDCyAEQQRqIAUgAcAgAxCngICAAAJAQQAtAOiMgIgAQQFxRQ0AQQAoAvCMgIgAEImAgIAAC0EAIAQpAgQ3AuiMgIgAQQAgBEEMaigCADYC8IyAiAAgBEEAOwEEIARBBGoQ6ICAgAAaDAILIARBBGogBSABwCACwCAAQQNGIAMQroCAgAACQEEALQDojICIAEEBcUUNAEEAKALwjICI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CyAIKAIMIghFDQIMAAsLEIKAgIAAAAsgA0F/Rw0AIAxBAUwNACAKQdQBakEBOgAADwsLHgBBACgC8IyAiABB6YyAiABBAC0A6IyAiABBAXEbCygBAX8CQEEAKALIjoCIACIBRQ0AQQAgATYCzI6AiAAgARCJgICAAAsL3wIBA38jgICAgABBwABrIgEkgICAgAACQAJAIABFDQAgAUEIakGAi4CIABCWgICAACABQSBqIAFBCGoQs4CAgAAMAQsgAUEgakGAi4CIABC3gICAAAsCQEEAKALIjoCIACICRQ0AQQAgAjYCzI6AiAAgAhCJgICAAAtBACABKAIgIgI2AsiOgIgAQQAgASgCJCIDNgLMjoCIAEEAIAEoAig2AtCOgIgAQQAgASkDMDcD2I6AiABBACABQThqKAIANgLgjoCIACABQQA2AiggAUIANwMgAkAgAEUNAAJAIAEoAhQiAkUNACABQRhqIAI2AgAgAhCJgICAAAsgAUEIahDogICAABpBACgCzI6AiAAhA0EAKALIjoCIACECC0HcjICIACACIAMgAyACa0EMbRDFgICAAEEAKALcjICIACECQQAoAuCMgIgAIQMgAUHAAGokgICAgAAgAyACa0EMbQsLAEEAKALgjoCIAAsMAEEAKQPYjoCIALkLkgEBA38jgICAgABBsANrIgEkgICAgABBACECA0AgASACaiIDQn83AgAgA0EMakEAOwEAIANBCGpBATYCACACQRBqIgJBoANHDQALIAFBADYCqAMgAUL/////DzcCoAMgAUEBIABBAkZBAXQgAEEBRhs2AqwDQeiOgIgAIAFBsAMQhICAgAAaIAFBsANqJICAgIAAC2QBA39BACEBAkAgAEH/AXEiAkELcEECdEGAi4CIAGooAgAiA0UNAAJAA0AgAy0AACACRg0BIAMoAggiAw0ADAILC0EAIQEgAygCBEEASA0AQeiOgIgAIADAEN6AgIAAIQELIAELWQEBf0EAIQICQCABQaV/akH/AXFB5gFJDQAgACABQb9/aiIBQQR0ai0ADQ0AIAAgACAAKAKgAyABEN+AgIAAIgE2AqADIAAgAUEEdGpBADoADEEBIQILIAIL7gYBBX8CQCABQX9KDQAgACACQQR0aiIBQQE6AA0gASAAKAKsA0ECRjoADCACDwsgACAAKAKoA0EBajYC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eE8NASACQQdyQQFqIgRBASAEQQFLGxCIgICAACIDRQ0BIAAgAjYCBCAAIAM2AgggACAEQQFyNgIACyADIAEgAkEBahCLgICAABoPCxCCgICAAAALHQACQCAALQAAQQFxRQ0AIAAoAggQiYCAgAALIAAL5gEBA39BdyEHAkBBdyABayACSQ0AAkAgAUHy////B0sNAEELIAIgAWoiByABQQF0IgIgByACSxsiB0EHckEBaiAHQQtJGyEHCyAALQAAIQggACgCCCEJIAdBASAHQQFLGxCIgICAACICRQ0AIAkgAEEBaiAIQQFxGyEIAkAgBEUNACACIAggBBCLgICAABoLAkAgAyAFIARqIglGDQAgAiAEaiAGaiAIIARqIAVqIAMgCWsQi4CAgAAaCwJAIAFBCkYNACAIEImAgIAACyAAIAI2AgggACAHQQFyNgIADwsQgoCAgAAACwkAEIKAgIAAAAuoAgEEfyAAIAAoAqQDQQFqNgKkAyAAIAFBBHRqIgNBBGoiBCADIAIbIgUgACAFKAIAIgVBBHRqIgYgBkEEaiACGyICKAIANgIAIAIgATYCAAJAIAAoAqwDQQJHDQAgBiADLQAMOgAMIANBAToADAtBACECQQAhBgJAIAMoAgAiA0EASA0AIAAgA0EEdGooAgghBgsCQCAEKAIAIgNBAEgNACAAIANBBHRqKAIIIQILIAAgAUEEdGogBiACIAYgAkobQQFqNgIIQQAhAUEAIQMCQCAAIAVBBHRqIgIoAgAiBkEASA0AIAAgBkEEdGooAgghAwsCQCACKAIEIgJBAEgNACAAIAJBBHRqKAIIIQELIAAgBUEEdGogAyABIAMgAUobQQFqNgIIIAULXAECfwJAIAAoAggiAiABRg0AA0AgACACQVhqIgM2AggCQCADQRxqKAIAIgNFDQAgAkF4aiADNgIAIAMQiYCAgAALIAJBaGoQ6ICAgAAaIAAoAggiAiABRw0ACwsL3wMBAX9BgIuAiABBAEG6ARCFgICAABpBgYCAgABBAEGAgICIABCNgICAABpBgoCAgABBAEGAgICIABCNgICAABpBAEIANwLUjICIAEEAQgA3AsyMgIgAQQBCADcCxIyAiABBg4CAgABBAEGAgICIABCNgICAABpBAEIANwLcjICIAEEAQQA2AuSMgIgAQYSAgIAAQQBBgICAiAAQjYCAgAAaQQBCADcC6IyAiABBAEEANgLwjICIAEGFgICAAEEAQYCAgIgAEI2AgIAAGkEAQgA3AviMgIgAQQBBADYCgI2AiABBhoCAgABBAEGAgICIABCNgICAABpBhI2AiABBAEG6ARCFgICAABpBh4CAgABBAEGAgICIABCNgICAABpBAEIANwPYjoCIAEEAQgA3A8iOgIgAQQBBADYC4I6AiABBAEEANgLQjoCIAEGIgICAAEEAQYCAgIgAEI2AgIAAGkHgfCEAA0AgAEGUkoCIAGpBADsBACAAQZCSgIgAakEBNgIAIABBiJKAiABqQn83AgAgAEEQaiIADQALQQBCADcCkJKAiABBAEL/////DzcCiJKAiABBAEEANgKYkoCIAEEAQQA2ApySgIgAQYmAgIAAQQBBgICAiAAQjYCAgAAaCwvuCAIAQYCAgAgLXEFCQ0RFAAAAQUIAAAQAAAABAAAAQUMAAAEAAAAHAAAAQkMAAAEAAAACAAAAQkQAAAMAAAAFAAAAQ0QAAAgAAAADAAAAREUAAAIAAAABAAAAQkUAAAkAAAAJAAAAAEHggIAIC4AIAAAAAGAAAAFgAAABAAAAAAAAAABwAAABcAAAAQAAAAAAAAAAgAAAAYAAAAEAAAAAAAAAAJAAAAGQAAABAAAAAAAAAACgAAABoAAAAQAAAAAAAAAAsAAAAbAAAAEAAAAAAAAAAMAAAAHAAAABAAAAAAAAAADQAAAB0AAAAQAAAAAAAAAA4AAAAeAAAAEAAAAAAAAAAPAAAAHwAAABAAAAAAAAAAAAAQABAAEAAQAAAAAAAAAAEAEAARABAAEAAAAAAAAAACABAAEgAQABAAAAAAAAAAAwAQABMAEAAQAAAAAAAAAAQAEAAUABAAEAAAAAAAAAAFABAAFQAQABAAAAAAAAAABgAQABYAEAAQAAAAAAAAAAcAEAAXABAAEAAAAAAAAAAIABAAGAAQABAAAAAAAAAACQAQABkAEAAQAAAAAAAAAAoAEAAaABAAEAAAAAAAAAALABAAGwAQABAAAAAAAAAADAAQABwAEAAQAAAAAAAAAA0AEAAdABAAEAAAAAAAAAAOABAAHgAQABAAAAAAAAAADwAQAB8AEAAQAAAAAAAAAAAAIAAQACAAEAAAAAAAAAABACAAEQAgABAAAAAAAAAAAgAgABIAIAAQAAAAAAAAAAMAIAATACAAEAAAAAAAAAAEACAAFAAgABAAAAAAAAAABQAgABUAIAAQAAAAAAAAAAYAIAAWACAAEAAAAAAAAAAHACAAFwAgABAAAAAAAAAACAAgABgAIAAQAAAAAAAAAAkAIAAZACAAEAAAAAAAAAAKACAAGgAgABAAAAAAAAAACwAgABsAIAAQAAAAAAAAAAwAIAAcACAAEAAAAAAAAAANACAAHQAgABAAAAAAAAAADgAgAB4AIAAQAAAAAAAAAA8AIAAfACAAEAAAAAAAAAAAADAAEAAwABAAAAAAAAAAAQAwABEAMAAQAAAAAAAAAAIAMAASADAAEAAAAAAAAAADADAAEwAwABAAAAAAAAAABAAwABQAMAAQAAAAAAAAAAUAMAAVADAAEAAAAAAAAAAGADAAFgAwABAAAAAAAAAABwAwABcAMAAQAAAAAAAAAAgAMAAYADAAEAAAAAAAAAAJADAAGQAwABAAAAAAAAAACgAwABoAMAAQAAAAAAAAAAsAMAAbADAAEAAAAAAAAAAMADAAHAAwABAAAAAAAAAADQAwAB0AMAAQAAAAAAAAAA4AMAAeADAAEAAAAAAAAAAPADAAHwAwABAAAAAAAAAAAABAABAAQAAQAAAAAAAAAAEAQAARAEAAEAAAAAAAAAACAEAAEgBAABAAAAAAAAAAAwBAABMAQAAQAAAAAAAAAAQAQAAUAEAAEAAAAAAAAAAFAEAAFQBAABAAAAAA==";
 
 </script>
-    <script>
+  <script>
 "use strict";
 const $ = (id) => document.getElementById(id);
 const icons = {
+  down: "m6 9 6 6 6-6",
+  close: "M6 6l12 12M6 18 18 6",
+  route: "M6 4a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm12 10a3 3 0 1 0 0 6 3 3 0 1 0 0-6ZM9 7h8a2.5 2.5 0 0 1 0 5H7a2.5 2.5 0 0 0 0 5h8",
+  tree: "M10 3h4v4h-4zM3 17h4v4H3zm14 0h4v4h-4zM12 7v5m-7 5v-5h14v5",
+  branch: "M10 2h4v4h-4zM3 11h4v4H3zm14 0h4v4h-4zM11 6l-5 5m7-5 5 5M5 15v6m14-6v6M4 21h2m12 0h2",
+  box: "m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5",
+  chart: "M3 3v18h18M8 16v-5m5 5V5m5 11V8",
+  edit: "M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4",
+  prev: "M5 5v14m14-14L9 12l10 7Z",
+  next: "M19 5v14M5 5l10 7-10 7Z",
+  pause: "M8 5v14m8-14v14",
+  clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2",
+  coin: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v2m0 8v2",
   open: "M3 18V5h7l3 3h8v3M2 20l3-9h17l-3 9Z",
   save: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   undo: "M4 10h10a6 6 0 010 12M9 5l-5 5 5 5",
@@ -683,20 +386,14 @@ const icons = {
   swap: "M3 8h17l-4-4M21 16H4l4 4",
   play: "M6 4l13 8-13 8Z",
 };
-document
-  .querySelectorAll("[data-icon]")
-  .forEach((b) =>
-    b.insertAdjacentHTML(
-      "afterbegin",
-      '<svg class="ico" viewBox="0 0 24 24"><path d="' + icons[b.dataset.icon] + '"/></svg>',
-    ),
-  );
+const icon = id => '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="' + icons[id] + '"/></svg>';
+document.querySelectorAll("[data-i]").forEach(el => el.outerHTML = icon(el.dataset.i));
 const W = new WebAssembly.Instance(
   new WebAssembly.Module(Uint8Array.from(atob(binary), (c) => c.charCodeAt(0))),
 ).exports;
 W._initialize();
-$("status").innerHTML =
-  "<span class=green>●</span> &nbsp; C++ / WebAssembly &nbsp; · &nbsp; Local computation";
+$("status").textContent = "C++ / WebAssembly · Running locally";
+$("status").className = "ready";
 const code = (c) => c.charCodeAt(0) || 0,
   chr = (n) => String.fromCharCode(n);
 function read(p) {
@@ -704,7 +401,9 @@ function read(p) {
   return new TextDecoder().decode(bytes.subarray(p, bytes.indexOf(0, p)));
 }
 function records(mode = 0, k = 1) {
-  const n = W.analyze(mode, k);
+  return readLinks(W.analyze(mode, k));
+}
+function readLinks(n) {
   return Array.from({ length: n }, (_, i) => [
     chr(W.field(i, 0)),
     chr(W.field(i, 1)),
@@ -714,435 +413,761 @@ function records(mode = 0, k = 1) {
 }
 
 </script>
-    <script>
+  <script>
 "use strict";
-let devices = "",
-  links = [],
-  coords = {},
-  mode = 0,
-  mark = "",
-  route = true,
-  timer,
-  drag = null,
-  historyDepth = 0,
-  forward = 0,
-  last = null;
-const graph = $("graph"),
-  A = $("a"),
-  B = $("b");
+const graph = $("graph"), A = $("a"), B = $("b");
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const pageNames = {routes:"Route finder",plan:"Cabling plan",traffic:"Packet simulation",
+  trees:"Tree explorer",analysis:"Network analysis",edit:"Edit network"};
+let devices = "", links = [], coords = {}, names = {}, project = "Campus network";
+let page = "routes", method = 2, useCost = false, failed = "", scene = {};
+const byId = i => i < 0 ? "" : chr(i+65);
+const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const displayName = c => names[c] ? c+" · "+names[c] : c;
+const edgeKey = (a,b) => a<b ? a+b : b+a;
+const link = (a,b) => links.find(e => edgeKey(e[0],e[1]) === edgeKey(a,b));
+const stepsOf = path => [...path.slice(1)].map((b,i) => link(path[i],b));
+const sum = (rows,i) => rows.reduce((total,e) => total + e[i],0);
+const pressed = (id,on) => $(id).setAttribute("aria-pressed",String(on));
+const number = x => x.toLocaleString("en-US");
+const mint="#63edc6", gold="#ffd285", blue="#87b9ff", rose="#ff8698";
+const layouts = {
+  ABCDE: [[.06,.5],[.5,.02],[.29,.94],[.71,.94],[.94,.5]],
+  ABCDEFG: [[.04,.48],[.33,.01],[.36,.49],[.31,.98],[.68,.03],[.67,.95],[.96,.47]],
+  ABCDEF: [[.04,.46],[.26,.04],[.31,.95],[.67,.49],[.94,.03],[.94,.94]]
+};
 function resetLayout() {
   coords = {};
-  if (devices === "ABCDE")
-    coords = { A: [0.12, 0.51], B: [0.49, 0.17], C: [0.29, 0.82], D: [0.7, 0.82], E: [0.88, 0.51] };
-  else
-    [...devices].forEach((id, i) => {
-      const angle = (i * Math.PI * 2) / devices.length - Math.PI / 2,
-        r = devices.length === 1 ? 0 : 0.395;
-      coords[id] = [0.5 + r * Math.cos(angle), 0.5 + r * Math.sin(angle)];
-    });
-  draw();
+  [...devices].forEach((c,i) => {
+    const t = i*2*Math.PI/devices.length - Math.PI/2;
+    const r = devices.length===1 ? 0 : .47;
+    coords[c] = layouts[devices]?.[i].slice() || [.5+r*Math.cos(t),.5+r*Math.sin(t)];
+  });
+}
+function bounds() {
+  const w=graph.clientWidth, h=graph.clientHeight;
+  const r=Math.min(w<480?15:w<730?21:25,Math.max(10,Math.min(w,h)*1.1/Math.max(devices.length,1)));
+  const x=w<480?24:52, y=r+9;
+  const box={w,h,r,x,y,dx:w-2*x,dy:h-2*y-(w>=480 && devices.length<12?18:0)};
+  return box;
 }
 function draw() {
-  const w = graph.clientWidth,
-    h = graph.clientHeight,
-    r = Math.min(
-      w < 500 ? 18 : 26,
-      Math.max(10, (Math.min(w, h) * 1.04) / Math.max(1, devices.length)),
-    );
-  const pt = (id) => [coords[id][0] * (w - 2 * r) + r, coords[id][1] * (h - 102) + 51];
-  let plain = "",
-    lit = "",
-    labels = "",
-    nodes = "";
-  for (let [a, b, ms, cost] of links) {
-    const [x, y] = pt(a),
-      [u, v] = pt(b),
-      on = route && (mark.includes(a + b) || mark.includes(b + a));
-    const line =
-      '<line x1="' +
-      x +
-      '" y1="' +
-      y +
-      '" x2="' +
-      u +
-      '" y2="' +
-      v +
-      '" stroke="' +
-      (on ? "#62ecc4" : "#607594") +
-      '" stroke-width="' +
-      (on ? 4 : 2) +
-      '"><title>' +
-      a +
-      "–" +
-      b +
-      " · " +
-      ms +
-      " ms · Cost " +
-      cost +
-      "</title></line>";
-    if (on) lit += line;
-    else plain += line;
-    let width = String(ms).length * 8 + 20;
-    if (links.length <= 35)
-      labels +=
-        '<g transform="translate(' +
-        (x + u) / 2 +
-        " " +
-        (y + v) / 2 +
-        ')"><rect x="' +
-        -width / 2 +
-        '" y="-12" rx="7" width="' +
-        width +
-        '" height="24" fill="#121b2b" stroke="' +
-        (on ? "#3da990" : "#42546c") +
-        '"/><text y="5" fill="' +
-        (on ? "#69f2cd" : "#c6d2e6") +
-        '" font-size="13">' +
-        ms +
-        "</text></g>";
+  if (!graph.clientWidth) return;
+  const isTree=page==="trees";
+  graph.style.minWidth=graph.style.minHeight="";
+  $("labels").hidden=$("fit").hidden=$("list").hidden=isTree;
+  $("count").innerHTML=isTree ? `<b>${scene.size||0}</b> nodes` :
+    `<span><b>${devices.length}</b> devices</span><em> &nbsp;·&nbsp; </em><span><b>${links.length}</b> links</span>`;
+  pressed("latency",!useCost);
+  pressed("costs",useCost);
+  if (isTree) return drawTree();
+  const {w,h,r,x,y,dx,dy}=bounds();
+  const pos = id => [x+coords[id][0]*dx,y+coords[id][1]*dy];
+  const lit = new Set((scene.edges||[]).map(([a,b])=>edgeKey(a,b)));
+  let lines="",selected="",labels="",nodes="";
+  const weight=useCost?3:2;
+  const positions=[...devices].map(pos);
+  const labelBoxes=[];
+  for (const e of links) {
+    const [a,b]=e, key=edgeKey(a,b), [x1,y1]=pos(a),[x2,y2]=pos(b);
+    const on=lit.has(key), down=key===failed, critical=scene.critical&&on;
+    const color=down||critical?rose:on?mint:"#576d8c";
+    const segment=`x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"`;
+    const body=`<g class="edge" data-edge="${a+b}"><title>${a} – ${b} · ${e[2]} ms · Cost ${e[3]}</title>
+      <line ${segment} stroke="transparent" stroke-width="14"/>
+      ${on?`<line ${segment} stroke="${color}" stroke-opacity=".1" stroke-width="10"/>`:""}
+      <line ${segment} stroke="${color}" stroke-width="${on?3.4:down?2.4:1.8}" ${down?'stroke-dasharray="6 6"':""}/></g>`;
+    if(on||down) selected+=body; else lines+=body;
+    if ((!on && !down && links.length>35) || (page==="traffic" && on && scene.flights?.length)) continue;
+    const value=down?"×":critical?"!":e[weight]+(!useCost && w>620 && e[weight]<1000?" ms":"");
+    const width=value.length*7+14;
+    for (const ratio of [.5,.37,.63,.26,.74]) {
+      const u=x1+(x2-x1)*ratio,v=y1+(y2-y1)*ratio;
+      if (positions.some(([p,q])=>Math.abs(p-u)<r+width*.42 && Math.abs(q-v)<r+10) ||
+          labelBoxes.some(([p,q,bw])=>Math.abs(p-u)<(bw+width)/2+2 && Math.abs(q-v)<24)) continue;
+      labelBoxes.push([u,v,width]);
+      labels+=`<g class="edge" data-edge="${a+b}" transform="translate(${u} ${v})">
+        <rect x="${-width/2}" y="-11" width="${width}" height="22" rx="6"
+          fill="${on?"#153534":"#131f32"}" stroke="${on||down?color:"#394c67"}"/>
+        <text fill="${on||down?color:"#c1cee1"}" font-size="12">${value}</text></g>`;
+      break;
+    }
   }
-  for (let id of devices) {
-    const [x, y] = pt(id),
-      on = mark.includes(id);
-    nodes +=
-      '<g class="device" data-id="' +
-      id +
-      '" transform="translate(' +
-      x +
-      " " +
-      y +
-      ')"><title>Device ' +
-      id +
-      '</title><circle r="' +
-      (r + 6) +
-      '" fill="' +
-      (on ? "#60ffcb20" : "#6b95cb18") +
-      '"/><circle r="' +
-      r +
-      '" fill="' +
-      (on ? "#62ecc4" : "#243652") +
-      '" stroke="' +
-      (on ? "#aaffec" : "#8aa5cb") +
-      '" stroke-width="2"/><text y=".35em" font-size="' +
-      Math.min(r, 19) +
-      '" font-weight="bold" fill="' +
-      (on ? "#0a322c" : "#f3f7ff") +
-      '">' +
-      id +
-      "</text></g>";
+  for(const c of devices) {
+    const [u,v]=pos(c);
+    const active=scene.current===c||scene.cuts?.includes(c), pending=scene.pending?.includes(c);
+    const on=scene.mark?.includes(c), visited=scene.seen?.includes(c);
+    const border=active?gold:pending?blue:on?mint:visited?blue:"#859cbd";
+    const fill=active?gold:on?mint:visited?"#20416a":"#233450";
+    const name=names[c] && w>=480 && devices.length<12 ? names[c] : "";
+    const text=name.length>13?name.slice(0,12)+"…":name;
+    nodes+=`<g class="device" transform="translate(${u} ${v})" data-id="${c}">
+      <title>${esc(displayName(c))}</title>
+      <circle r="${r+6}" fill="${border}" opacity="${on ? .14 : .08}"/>
+      <circle class="core" r="${r}" fill="${fill}" stroke="${border}" stroke-width="2" ${pending?'stroke-dasharray="4 3"':""}/>
+      <text font-size="${Math.min(19,r*.88)}" font-weight="700" fill="${on||active?"#0b302b":"#eff6ff"}">${c}</text>
+      ${text?`<text y="${r+17}" x="${Math.max(-u+46,Math.min(w-u-46,0))}" font-size="12" font-weight="500" fill="#d5dfef" stroke="#131e30" stroke-width="5" paint-order="stroke">${esc(text)}</text>`:""}
+    </g>`;
   }
-  graph.innerHTML = '<g text-anchor="middle">' + plain + lit + labels + nodes + "</g>";
-  if (!devices)
-    graph.innerHTML =
-      '<text x="50%" y="50%" text-anchor="middle" fill="#afbed4">Use Edit to add devices</text>';
+  let packets="";
+  for(const [a,b,t] of scene.flights||[]) {
+    const [u,v]=pos(a),[p,q]=pos(b);
+    packets+=`<circle cx="${u+(p-u)*t}" cy="${v+(q-v)*t}" r="6.5" fill="${gold}" stroke="#161e29" stroke-width="2"/>`;
+  }
+  graph.innerHTML=devices ? lines+selected+labels+nodes+packets :
+    '<text x="50%" y="50%" fill="#bac9df">Add devices in Edit network</text>';
+  const keys=[[mint,page==="plan"?"Selected links":page==="routes"&&method===1?"DFS tree":"Highlighted"]];
+  if(scene.current) keys.push([gold,"Current"],[blue,method===1?"Visited":"Frontier / visited"]);
+  if(failed) keys.push([rose,"Outage"]);
+  if(page==="traffic") keys.push([gold,"Packet"]);
+  keys.push(["#8098bb",useCost?"Link cost":"Latency (ms)"]);
+  legend(scene.critical?[[rose,"Bridge"],[gold,"Critical device"],["#8098bb",useCost?"Link cost":"Latency (ms)"]]:keys);
 }
-graph.onpointerdown = (e) => {
-  const target = e.target.closest("[data-id]");
-  if (!target) return;
-  drag = target.dataset.id;
+function legend(keys) {
+  $("legend").innerHTML=keys.map(([color,name])=>`<span><b style="--key:${color}"></b>${name}</span>`).join("");
+}
+let drag=null;
+graph.onpointerdown=e=>{
+  if(page==="trees"||e.button!==0) return;
+  const hit=e.target.closest("[data-id],[data-edge]");
+  if(!hit) return;
+  drag={...hit.dataset,x:e.clientX,y:e.clientY,moved:false};
   graph.setPointerCapture(e.pointerId);
 };
-graph.onpointermove = (e) => {
-  if (!drag) return;
-  const b = graph.getBoundingClientRect(),
-    clamp = (n) => Math.max(0.035, Math.min(0.965, n));
-  const r = Math.min(
-    b.width < 500 ? 18 : 26,
-    Math.max(10, (Math.min(b.width, b.height) * 1.04) / devices.length),
-  );
-  coords[drag] = [
-    clamp((e.clientX - b.left - r) / (b.width - 2 * r)),
-    clamp((e.clientY - b.top - 51) / (b.height - 102)),
-  ];
+graph.onpointermove=e=>{
+  if(!drag?.id || Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<4) return;
+  drag.moved=true;
+  const box=graph.getBoundingClientRect(),{x,y,dx,dy}=bounds();
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  coords[drag.id]=[clamp((e.clientX-box.left-x)/dx),clamp((e.clientY-box.top-y)/dy)];
   draw();
 };
-graph.onlostpointercapture = graph.onpointercancel = graph.onpointerup = () => (drag = null);
-new ResizeObserver(draw).observe(graph);
-$("fit").onclick = resetLayout;
+graph.onpointerup=()=>{
+  const hit=drag;
+  drag=null;
+  if(!hit||hit.moved) return;
+  if(hit.edge) {
+    A.value=hit.edge[0]; B.value=hit.edge[1];
+    openPage("edit");
+  } else if(page==="edit") {
+    $("device").value=hit.id; deviceFields();
+  } else if(page==="routes"||page==="traffic") {
+    if(page==="routes" && method===1) A.value=hit.id;
+    else B.value=hit.id;
+    refresh();
+  }
+};
+graph.onpointercancel=graph.onlostpointercapture=()=>drag=null;
+new ResizeObserver(draw).observe($("drawing"));
+$("fit").onclick=()=>{resetLayout(); draw()};
+$("latency").onclick=()=>{useCost=false;draw()};
+$("costs").onclick=()=>{useCost=true;draw()};
 
 </script>
-    <script>
+  <script>
 "use strict";
-function message(title, body, info = "") {
-  clearInterval(timer);
-  mark = "";
-  last = null;
-  $("replay").hidden = true;
-  $("resultTitle").textContent = title;
-  $("result").textContent = body;
-  $("detail").textContent = info;
+const choices = [
+  ["Fewest hops","Breadth-first search","route","O(V + E)","Explore each level with a FIFO queue. This minimizes the number of links."],
+  ["Reachability","Depth-first search","branch","O(V + E)","Follow one branch at a time. Visit order can jump between branches when DFS backtracks."],
+  ["Lowest latency","Dijkstra","clock","O((V + E) log V)","Choose the smallest known delay from a binary min-heap. Equal delays favor fewer hops."],
+  ["Lowest cost","Dijkstra","coin","O((V + E) log V)","Minimize the sum of link costs. Equal costs favor fewer hops."]
+];
+let sequence=[], index=0, timer=null, action="";
+const chips=(s,separator="→")=>'<div class="chipset">'+[...s].map(c=>`<span class="chip">${c}</span>`).join(`<span class="arrow">${separator}</span>`)+'</div>';
+const stat=(label,value)=>`<div class="stat"><span>${label}</span><strong>${value}</strong></div>`;
+function explain(title,text) { $("explain").innerHTML=`<b>${title}</b>${text}`; }
+function controls() {
+  const playing=timer!==null;
+  $("play").innerHTML=icon(playing?"pause":"play");
+  $("play").setAttribute("aria-label",playing?"Pause":"Play");
+  $("run").innerHTML=icon(playing?"pause":"play")+(playing?"Pause":action);
+  $("prev").disabled=index<=0;
+  $("next").disabled=index>=sequence.length-1;
+}
+function stop(){
+  clearTimeout(timer);
+  timer=null;
+  controls();
+}
+function show(i) {
+  index=i;
+  const f=sequence[i];
+  scene=f.scene||{};
+  $("title").textContent=f.title;
+  $("result").innerHTML=f.result;
+  $("metrics").textContent=f.metrics||"";
+  $("detail").innerHTML=f.detail||"";
+  $("detail").hidden=!f.detail;
+  $("progress").textContent=(i+1)+" / "+sequence.length;
+  $("step").value=i;
+  if(f.update) f.update();
+  controls();
   draw();
 }
-function animate(seq, asPath, instant = false) {
-  clearInterval(timer);
-  last = [seq, asPath];
-  route = asPath;
-  $("replay").hidden = false;
-  const render = (i) => {
-    mark = seq.slice(0, i);
-    draw();
-    $("result").innerHTML = [...mark]
-      .map((c) => "<span class=chip>" + c + "</span>")
-      .join(asPath ? "<span class=arrow>→</span>" : " ");
+function loadFrames(items,label="",initial=items.length-1) {
+  stop();
+  action=label;
+  sequence=items;
+  $("timeline").hidden=items.length<2;
+  $("step").max=items.length-1;
+  $("run").hidden=!label;
+  show(initial);
+}
+function message(title,result,detail=""){
+  loadFrames([{title,result,detail}]);
+}
+function play(){
+  if(timer!==null) {stop();return}
+  if(sequence.length<2) return;
+  if(index===sequence.length-1) show(0);
+  const advance=()=>{
+    show(index+1);
+    if(index===sequence.length-1) stop();
+    else timer=setTimeout(advance,+$("speed").value);
   };
-  if (instant || seq.length < 2) return render(seq.length);
-  let i = 1;
-  render(i);
-  timer = setInterval(
-    () => {
-      render(++i);
-      if (i >= seq.length) clearInterval(timer);
-    },
-    Number($("speed").value),
-  );
+  timer=setTimeout(advance,+$("speed").value);
+  controls();
 }
-$("replay").onclick = () => {
-  if (last) animate(...last);
-};
-function run(instant = false) {
-  const seq = read(W.traverse(mode, code(A.value), code(B.value))),
-    ms = mode ? 0 : W.delay();
-  if (!seq)
-    return message(
-      "Traversal",
-      devices ? "No route found" : "No devices",
-      "Check the selected devices and links.",
-    );
-  message(
-    mode ? "DFS · Visit order" : "BFS · Fewest hops",
-    "",
-    mode
-      ? seq.length + " of " + devices.length + " devices reachable"
-      : seq.length - 1 + " hops  ·  " + ms + " ms total latency",
-  );
-  animate(seq, !mode, instant);
+$("play").onclick=$("run").onclick=play;
+$("prev").onclick=()=>{stop();show(index-1)};
+$("next").onclick=()=>{stop();show(index+1)};
+$("step").oninput=e=>{stop();show(+e.target.value)};
+function search(type,log=false) {
+  return read(W.route(type,code(A.value),code(B.value),+log));
 }
-function choose(m) {
-  mode = m;
-  $("bfs").classList.toggle("active", !m);
-  $("dfs").classList.toggle("active", !!m);
-  $("explain").innerHTML = m
-    ? "<b>Depth-first search</b>Explore each branch before backtracking. The result shows visit order, so consecutive devices may have no direct link."
-    : "<b>How BFS works</b>A queue explores the network one level at a time. BFS minimizes hops, even when a longer route has lower latency.";
-  $("to").hidden = $("swap").hidden = !!m;
+function summary(path,id) {
+  if(!path) return "No route";
+  if(id===1) return path.length+" reached";
+  const parts=stepsOf(path);
+  return id===2 ? number(sum(parts,2))+" ms" : id===3 ? number(sum(parts,3))+" units" :
+    parts.length+(parts.length===1?" hop":" hops");
 }
-$("bfs").onclick = () => {
-  choose(0);
-  run(true);
+function routes() {
+  const dfs=method===1;
+  $("to").hidden=$("swap").hidden=dfs;
+  const original=failed?search(method):"";
+  if(failed) W.outage(code(failed[0]),code(failed[1]));
+  const paths=choices.map((_,i)=>search(i));
+  $("choices").innerHTML=[2,0,3,1].map(i=>{
+    const [name,description,pic]=choices[i];
+    return `<button class="choice" aria-pressed="${i===method}" data-type="${i}">
+      ${icon(pic)}<span>${name}<small>${description}</small></span>
+      <span class="score">${summary(paths[i],i)}</span></button>`;
+  }).join("");
+  $("impact").textContent=failed?"Without "+failed.split("").join("–")+" · "+summary(original,method)+" → "+summary(paths[method],method):"";
+  const [goal,name,,complexity,description]=choices[method];
+  explain(name+" · "+complexity,description);
+  const path=search(method,true), frames=[], tree=[];
+  let seen="";
+  for(let i=0;i<W.frameCount();++i){
+    const u=byId(W.frame(i,0)), parent=byId(W.frame(i,1)), distance=W.frame(i,2);
+    const queue=read(W.frame(i,3));
+    const entries=[...queue].map((id,j)=>method<2?id:id+" ("+number(W.frame(i,j+4))+")");
+    seen+=u;
+    if(parent) tree.push(link(parent,u));
+    const kind=dfs?"Call stack":method===0?"FIFO queue":"Min-heap";
+    const unit=[distance===1?" hop":" hops",distance===1?" level":" levels"," ms"," cost"][method];
+    frames.push({title:name+" · Exploring "+u,metrics:"From "+A.value+" · "+number(distance)+unit,
+      result:chips(seen,"·"),detail:`<b>${kind}</b> &nbsp;${entries.join(" · ")||"Empty"} &nbsp; / &nbsp; <b>Parent</b> ${parent||"Root"}`,
+      scene:{seen,mark:u,current:u,pending:dfs?"":queue,edges:tree.slice()}});
+  }
+  const parts=dfs?tree:stepsOf(path);
+  const metrics=dfs?path.length+" of "+devices.length+" reached":
+    path?summary(path,0)+"   ·   "+summary(path,2)+"   ·   Cost "+number(sum(parts,3)):"";
+  frames.push({title:goal+" · "+name,metrics,
+    result:path?chips(path,dfs?"·":"→"):devices?"No route available":"No devices",
+    detail:!devices?"Use Edit network to add devices.":!path?"Check links and outages.":dfs?
+      "Visit order · The highlighted edges form the DFS tree.":
+      `<b>Processing order</b> &nbsp;${[...seen].join(" · ")} &nbsp; / &nbsp; ${seen.length} processed`,
+    scene:{mark:path,edges:parts}});
+  loadFrames(frames,frames.length>1?"Play search":"");
+}
+$("choices").onclick=e=>{
+  const button=e.target.closest("[data-type]");
+  if(!button) return;
+  method=+button.dataset.type;
+  useCost=method===3;
+  refresh();
 };
-$("dfs").onclick = () => {
-  choose(1);
-  run(true);
-};
-$("run").onclick = () => run();
+$("outage").onchange=()=>{failed=$("outage").value;refresh()};
+function refresh(){
+  stop();
+  W.outage(0,0);
+  $("ends").hidden=!["routes","traffic","edit"].includes(page);
+  $("to").hidden=$("swap").hidden=false;
+  $("hint").textContent=page==="trees"?"Step through insertions to inspect rotations.":
+    "Drag devices to rearrange · Select a link to edit it";
+  ({routes,plan:planning,traffic:packets,trees:treeLab,edit:editPanel,analysis:analyze})[page]();
+}
+function openPage(id){
+  page=id;
+  failures=false;
+  failed="";
+  $("outage").value="";
+  $("panelTitle").textContent=pageNames[id];
+  for(const btn of document.querySelectorAll("[data-page]")){
+    const key=btn.dataset.page, on=key===id;
+    btn.setAttribute("aria-pressed",String(on));
+    $(key==="edit"?"editPanel":key).hidden=!on;
+  }
+  useCost=page==="plan"||page==="routes"&&method===3;
+  refresh();
+}
+document.querySelectorAll("[data-page]").forEach(btn=>btn.onclick=()=>openPage(btn.dataset.page));
+A.onchange=B.onchange=refresh;
+$("swap").onclick=()=>{[A.value,B.value]=[B.value,A.value];refresh()};
 
 </script>
-    <script>
+  <script>
 "use strict";
-let tab = 0;
-const tabs = [...document.querySelectorAll("nav button")];
-tabs.forEach(
-  (btn, i) =>
-    (btn.onclick = () => {
-      tab = i;
-      tabs.forEach((b) => b.classList.toggle("active", b === btn));
-      $("routes").hidden = $("runPanel").hidden = i !== 0;
-      $("ends").hidden = i === 2;
-      $("editPanel").hidden = i !== 1;
-      $("analysis").hidden = i !== 2;
-      $("to").hidden = $("swap").hidden = i === 0 && !!mode;
-      if (!i) run(true);
-      else
-        message(
-          "Network",
-          i === 1 ? "Edit devices and links" : "Analyze network links",
-          i === 1 ? "Links work in both directions." : "Cost and latency are independent weights.",
-        );
-    }),
-);
-A.onchange = B.onchange = () => {
-  if (!tab) run(true);
-};
-$("swap").onclick = () => {
-  [A.value, B.value] = [B.value, A.value];
-  A.onchange();
-};
-function sync(reset = false) {
-  devices = read(W.snapshot());
-  links = records();
-  for (const el of [A, B]) {
-    const old = el.value;
-    el.replaceChildren(...[...devices].map((c) => new Option(c, c)));
-    el.value =
-      !reset && old && devices.includes(old)
-        ? old
-        : (el === A ? devices[0] : devices.slice(-1)) || "";
+let planMode=0, bill=[], failures=false;
+$("prim").onclick=()=>{planMode=0;failures=false;refresh()};
+$("kruskal").onclick=()=>{planMode=1;failures=false;refresh()};
+$("scan").onclick=()=>{failures=!failures;refresh()};
+$("bill").onclick=()=>linkTable("Selected links",bill);
+function planning(){
+  pressed("prim",!failures&&!planMode);
+  pressed("kruskal",!failures&&!!planMode);
+  $("scan").textContent=failures?"Back to cabling plan":"Check single failures";
+  $("scan").disabled=!devices;
+  $("bill").hidden=failures;
+  if(failures){
+    const edges=readLinks(W.critical()),cuts=read(W.cutDevices());
+    $("budget").innerHTML=stat("Bridge links",edges.length)+stat("Critical devices",cuts.length);
+    const bridges=edges.map(e=>e[0]+"–"+e[1]).join(", ");
+    explain("Low-link DFS · O(V + E)","Checks all installed links. Losing any marked link or device increases the number of connected components. A minimum tree alone has no redundant links.");
+    return loadFrames([{title:"Single failures · Installed network",
+      result:bridges?"Bridge links · "+bridges:"No bridge links",
+      detail:cuts?"Critical devices · "+[...cuts].map(c=>esc(displayName(c))).join(", "):"No critical devices.",
+      scene:{edges,cuts,critical:true}}]);
   }
-  $("device").value = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].find((c) => !devices.includes(c)) || "A";
-  $("count").innerHTML =
-    "<b>" + devices.length + "</b> devices &nbsp; / &nbsp; <b>" + links.length + "</b> links";
-  $("undo").disabled = !historyDepth;
-  $("redo").disabled = !forward;
-  $("k").max = links.length;
-  $("k").value = Math.max(1, Math.min(links.length, Number($("k").value) || 1));
-  if (reset || [...devices].some((c) => !coords[c])) resetLayout();
-  else draw();
+  const total=sum(links,3);
+  bill=readLinks(W.spanning(planMode));
+  const cost=W.totalCost(), components=W.components(),connected=components===1;
+  $("bill").disabled=!bill.length;
+  $("budget").innerHTML=stat("All links",number(total))+stat("Selected cost",number(cost))+
+    stat("Cost reduction",total?((total-cost)*100/total).toFixed(1)+"%":"—")+
+    stat("Components",components);
+  explain(planMode?"Kruskal · O(E log E)":"Prim · O(V² + E)",
+    (planMode?"Merge sort orders links by cost. Disjoint sets reject cycles.":"Grow each component by choosing the cheapest link across its boundary.")+
+    " A tree has no backup links.");
+  const frames=[{title:"Candidate network",result:links.length+" available links",detail:"Weights are installation costs."}];
+  bill.forEach(([a,b,,c],i)=>{
+    const edges=bill.slice(0,i+1);
+    frames.push({title:(planMode?"Kruskal":"Prim")+" · Add "+a+" – "+b,
+      result:chips([a,b],"—"),metrics:"Link cost "+number(c)+" · Running cost "+number(sum(edges,3)),
+      detail:edges.map(e=>e[0]+"–"+e[1]).join(" &nbsp;·&nbsp; "),
+      scene:{mark:edges.map(e=>e[0]+e[1]).join(""),edges}});
+  });
+  frames.push({title:connected?"Minimum spanning tree":"Minimum spanning forest",
+    result:devices?bill.length+" links selected · Cost "+number(cost):"No devices",
+    metrics:components+" component"+(connected?"":"s"),
+    detail:!devices?"Add devices to plan a network.":connected?"Includes every device. Compare both algorithms to verify the minimum cost.":
+      "Disconnected network. Add links between components to connect all devices.",
+    scene:{mark:devices,edges:bill}});
+  loadFrames(bill.length?frames:frames.slice(-1),bill.length?"Play construction":"");
 }
-function change(op, a = A.value, b = B.value) {
-  let ms = Number($("ms").value),
-    cost = Number($("cost").value);
-  if (op === 3 && ["ms", "cost"].some((id) => !$(id).value || !$(id).checkValidity()))
-    return message("Invalid weight", "Use integers from 0 to 99999.");
-  if (!W.edit(op, code(a), code(b), ms, cost))
-    return message(
-      "Edit declined",
-      [
-        "",
-        "Device already exists",
-        "Device does not exist",
-        "Choose distinct devices without an existing link",
-        "No link between these devices",
-      ][op] || "No change",
-    );
-  if (op === 6) {
-    historyDepth--;
-    forward++;
-  } else if (op === 7) {
-    historyDepth++;
-    forward--;
-  } else {
-    historyDepth++;
-    forward = 0;
+
+function validNumber(el) {return el.value!=="" && el.checkValidity() && Number.isInteger(+el.value)}
+for(const id of ["quantity","capacity","burst"]) $(id).oninput=refresh;
+function slots(tick,n) {
+  return Array.from({length:n},(_,i)=>{
+    const tag=(tick.head===i?"H":"")+(tick.tail===i?"T":"");
+    return `<div class="slot">${tick.slots[i]||"–"}<small>${tag}</small></div>`;
+  }).join("");
+}
+function packets(){
+  $("buffer").textContent=$("trafficStats").textContent="";
+  explain("FIFO · O(1) per queue operation","Each ms, arrivals enter the source buffer before one packet leaves. A full buffer drops new arrivals. H marks the head and T the next write slot. Dijkstra chooses the fastest route.");
+  if(!["quantity","capacity","burst"].every(id=>validNumber($(id))))
+    return message("Check inputs","Use whole numbers","Packets 1–40 · Arrivals 1–8 · Slots 1–12");
+  const path=search(2);
+  if(!path || path.length<2) return message("Packet simulation",!path?"No route available":"Choose two different devices");
+  const capacity=+$("capacity").value;
+  const ticks=Array.from({length:W.packetRun(+$("quantity").value,+$("burst").value,capacity)},(_,i)=>{
+    const at=j=>W.packetField(i,j);
+    return {id:at(0),lost:at(1),wait:at(2),head:at(3),tail:at(4),size:at(5),
+      slots:Array.from({length:capacity},(_,j)=>at(6+j))};
+  });
+  const edges=stepsOf(path), latency=sum(edges,2);
+  // Jump over idle periods, preserving dispatch, arrival and first-packet hop times.
+  const times=new Set();
+  ticks.forEach((_,i)=>{times.add(i);times.add(i+latency)});
+  let elapsed=0;
+  for(const e of edges) {
+    if(e[2]) times.add(elapsed+e[2]/2);
+    elapsed+=e[2];
+    times.add(elapsed);
   }
-  sync(op === 0 || op === 8);
-  message(
-    "Network",
-    [
-      "Demo restored",
-      "Device " + a + " added",
-      "Device " + a + " removed",
-      "Link " + a + " – " + b + " added",
-      "Link " + a + " – " + b + " removed",
-      "Network cleared",
-      "Edit undone",
-      "Edit restored",
-      "Network loaded",
-    ][op],
-  );
-  if (!op) tabs[0].click();
+  const frames=[{title:"Ready to send",result:chips(path),detail:"Start playback to fill the queue.",
+    scene:{mark:path,edges},update(){
+      $("buffer").innerHTML=slots({slots:[],head:0,tail:0},capacity);
+      $("trafficStats").innerHTML=stat("Delivered",0)+stat("Dropped",0);
+    }}];
+  for(const t of [...times].sort((a,b)=>a-b)){
+    const sent=Math.min(Math.floor(t)+1,ticks.length),event=ticks[sent-1];
+    const delivered=Math.max(0,Math.min(sent,Math.floor(t-latency)+1));
+    const flights=[];
+    for(let i=delivered;i<sent;++i){
+      let age=t-i;
+      for(let j=0;j<edges.length;++j){
+        const ms=edges[j][2];
+        if(age<ms) {flights.push([path[j],path[j+1],age/ms]);break}
+        age-=ms;
+      }
+    }
+    const mean=delivered ? latency+ticks.slice(0,delivered).reduce((n,e)=>n+e.wait,0)/delivered : null;
+    frames.push({title:"Simulation · "+t+" ms",metrics:delivered+" delivered · "+event.lost+" dropped",
+      result:chips(path),scene:{mark:path,edges,flights},
+      detail:`<b>${flights.length} in transit</b> &nbsp;·&nbsp; Last dispatch #${event.id} waited ${event.wait} ms &nbsp;·&nbsp; Route ${latency} ms`,
+      update(){
+        $("buffer").innerHTML=slots(event,capacity);
+        $("trafficStats").innerHTML=stat("In buffer",event.size+" / "+capacity)+stat("Delivered",delivered)+
+          stat("Dropped",event.lost)+stat("Mean delivery",mean===null?"—":mean.toFixed(1)+" ms");
+      }});
+  }
+  loadFrames(frames,"Simulate packets");
 }
-for (const [i, id] of [
-  "demo",
-  "addNode",
-  "removeNode",
-  "addLink",
-  "cut",
-  "clear",
-  "undo",
-  "redo",
-].entries())
-  $(id).onclick = () => change(i, i === 1 || i === 2 ? $("device").value : A.value);
+
+function treeLab() {
+  const order=$("order").value.toUpperCase(),kind=$("kind").selectedIndex;
+  $("treeStats").textContent="";
+  explain(["BST · O(h) lookup","AVL · O(log V) lookup","Red-black · O(log V) lookup"][kind],
+    ["Sorted keys can form a chain. Try the same order in a balanced tree.",
+     "Single or double rotations keep child heights within one level.",
+     "Left-leaning red links, rotations and color flips keep black heights equal."][kind]+
+    " Enter every device ID once. Height counts levels.");
+  if(!devices || [...order].sort().join("")!==devices) {
+    return message("Device index",devices?"Use each ID once":"No devices",devices||"Add devices to build an index.");
+  }
+  W.treeReset(kind);
+  const frames=[];
+  for(const id of order) {
+    W.insertKey(code(id));
+    const nodes={};
+    for(const c of devices) {
+      const at=col=>W.treeInfo(code(c)-65,col);
+      if(at(3)>0) nodes[c]={left:byId(at(0)),right:byId(at(1)),red:at(2)===1};
+    }
+    const height=W.treeInfo(-1,1),rotations=W.treeInfo(-1,2),comparisons=W.treeInfo(-1,3);
+    const size=frames.length+1,root=byId(W.treeInfo(-1,0));
+    const mark=read(W.treeSearch(code(id)));
+    frames.push({title:"Insert "+id,result:chips(mark),metrics:"Root "+root+" · Height "+height,
+      detail:"Search path after insertion · Order "+order.slice(0,size).split("").join(" "),
+      scene:{nodes,root,height,size,mark},
+      update(){
+        $("treeStats").innerHTML=stat("Tree height",height)+stat("Rotations",rotations)+stat("Insertion comparisons",comparisons);
+      }});
+  }
+  const path=read(W.treeSearch(code($("key").value)));
+  const last=frames[frames.length-1];
+  frames.push({...last,scene:{...last.scene,mark:path},title:"Lookup · "+$("key").value,result:chips(path),
+    detail:path.length+" comparisons to find "+esc(displayName($("key").value))+" · Order "+[...order].join(" ")});
+  loadFrames(frames,"Play insertions");
+}
+$("kind").onchange=$("key").onchange=$("order").oninput=refresh;
+$("sortKeys").onclick=()=>{$("order").value=devices;refresh()};
+$("shuffle").onclick=()=>{
+  const ids=[...devices];
+  for(let i=ids.length-1;i>0;--i) {
+    const j=Math.floor(Math.random()*(i+1));
+    [ids[i],ids[j]]=[ids[j],ids[i]];
+  }
+  $("order").value=ids.join(""); refresh();
+};
+function drawTree(){
+  const {root,nodes,mark,size,height}=scene;
+  legend([[mint,"Search path"],...($("kind").selectedIndex===2?[[rose,"Red"],["#8292aa","Black"]]:[])]);
+  if(!root){ graph.innerHTML=""; return }
+  graph.style.minWidth=(size*34+40)+"px";
+  graph.style.minHeight=(height*56)+"px";
+  const width=graph.clientWidth,heightPx=graph.clientHeight;
+  const col=Math.min(92,(width-56)/Math.max(1,size-1));
+  const row=Math.min(90,(heightPx-56)/Math.max(1,height-1));
+  let idx=0,lines="",circles="";
+  const radius=size>11?15:20;
+  function place(id,depth){
+    if(!id) return;
+    const node=nodes[id],left=place(node.left,depth+1);
+    const x=width/2+(idx++-(size-1)/2)*col,y=heightPx/2+(depth-(height-1)/2)*row;
+    const right=place(node.right,depth+1);
+    for(const child of [left,right]) if(child) {
+      const on=mark.includes(id+child.id);
+      lines+=`<line x1="${x}" y1="${y}" x2="${child.x}" y2="${child.y}" stroke="${on?mint:"#536888"}" stroke-width="${on?3:2}"/>`;
+    }
+    circles+=`<g transform="translate(${x} ${y})">
+      <circle r="${radius}" fill="${node.red?"#9d2e4b":"#0b1120"}" stroke="${node.red?rose:"#8598b3"}" stroke-width="2"/>
+      ${mark.includes(id)?`<circle r="${radius+4}" fill="none" stroke="${mint}" stroke-width="2"/>`:""}
+      <text font-size="15" fill="white">${id}</text></g>`;
+    return {x,y,id};
+  }
+  place(root,0);
+  graph.innerHTML=lines+circles;
+}
 
 </script>
-    <script>
+  <script>
 "use strict";
-function table(title, cols, rows) {
-  $("heading").textContent = title;
-  $("table").innerHTML =
-    "<table><tr>" +
-    cols.map((c) => "<th>" + c + "</th>").join("") +
-    "</tr>" +
-    rows.map((row) => "<tr>" + row.map((v) => "<td>" + v + "</td>").join("") + "</tr>").join("") +
-    "</table>";
+const past=[], future=[];
+let toastTimer;
+function notify(text){
+  $("notice").textContent=text;
+  $("notice").hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("notice").hidden=true,3200);
+}
+function options(el,ids,previous,defaultValue) {
+  el.replaceChildren(...[...ids].map(c=>new Option(displayName(c),c)));
+  el.value=ids.includes(previous)&&previous?previous:defaultValue||"";
+}
+function sync(reset=false){
+  devices=read(W.snapshot());
+  links=records();
+  options(A,devices,!reset?A.value:"",devices[0]);
+  options(B,devices,!reset?B.value:"",devices.slice(-1));
+  options($("key"),devices,!reset?$("key").value:"",devices.slice(-1));
+  $("projectName").textContent=project;
+  $("device").value=[...alphabet].find(c=>!devices.includes(c))||"A";
+  $("order").value=devices;
+  $("undo").disabled=!past.length;
+  $("redo").disabled=!future.length;
+  $("k").max=links.length;
+  $("k").value=Math.max(1,Math.min(links.length,+$("k").value||1));
+  $("outage").replaceChildren(new Option("All links online",""),...links.map(([a,b])=>
+    new Option(displayName(a)+" – "+displayName(b),edgeKey(a,b))));
+  failed="";
+  if([...devices].some(c=>!coords[c])) resetLayout();
+}
+function metadata() {
+  return {names:{...names},coords:{...coords},project};
+}
+// Pair layout metadata with the C++ undo stacks, including file imports.
+function edit(op,a="",b="",ms=0,cost=0,meta=metadata(),initial=false){
+  const before=metadata();
+  if(!W.edit(op,code(a),code(b),ms,cost)) return notify("Unable to apply this edit.");
+  if(op===6){future.push(before);meta=past.pop()}
+  else if(op===7){past.push(before);meta=future.pop()}
+  else if(!initial){past.push(before);future.length=0}
+  ({names,coords,project}=meta);
+  sync(op===8||op===5);
+  openPage(op===8?"routes":page);
+  if(op===6||op===7) notify(op===6?"Edit undone":"Edit restored");
+}
+function deviceFields(){
+  const id=$("device").value, exists=devices.includes(id);
+  $("location").value=names[id]||"";
+  $("addNode").textContent=exists?"Rename":"Add device";
+  $("removeNode").disabled=!exists;
+}
+function editPanel(){
+  const e=link(A.value,B.value);
+  $("addLink").textContent=e?"Update link":"Add link";
+  $("addLink").disabled=!A.value||!B.value||A.value===B.value;
+  $("cut").disabled=!e;
+  $("clear").disabled=!devices;
+  if(e){
+    $("ms").value=e[2];
+    $("cost").value=e[3];
+  }
+  deviceFields();
+  explain("Undirected network","Select a link to edit its weights. Removing a device also removes its links. Undo restores both.");
+  if(!devices) return message("Empty network","Add your first device");
+  loadFrames([{title:e?"Selected link":"Link editor",result:chips([A.value,B.value],"—"),
+    metrics:e?e[2]+" ms · Cost "+e[3]:"",
+    detail:A.value===B.value?"Choose two distinct devices.":e?"Updates apply in both directions.":"No direct link yet.",
+    scene:{mark:A.value+B.value,edges:e?[e]:[]}}]);
+}
+$("device").replaceChildren(...[...alphabet].map(c=>new Option(c,c)));
+$("device").onchange=deviceFields;
+$("addLink").onclick=()=>{
+  if(!validNumber($("ms"))||!validNumber($("cost"))) return notify("Use nonnegative integers up to 2,147,483,647.");
+  edit(link(A.value,B.value)?9:3,A.value,B.value,+$("ms").value,+$("cost").value);
+};
+$("cut").onclick=()=>edit(4,A.value,B.value);
+$("addNode").onclick=()=>{
+  const id=$("device").value, meta=metadata();
+  meta.names[id]=$("location").value.trim();
+  if(devices.includes(id)) {
+    if(meta.names[id]===(names[id]||"")) return notify("Enter a different location name.");
+    edit(10,"","",0,0,meta);
+    $("device").value=id;deviceFields();
+    return;
+  }
+  // Choose the least crowded free grid point without moving existing devices.
+  let best=-1;
+  for(const x of [.5,.16,.84,.33,.67,.05,.95])
+    for(const y of [.5,.08,.92,.29,.71]){
+      const space=Math.min(Infinity,...Object.values(coords).map(([u,v])=>Math.hypot((x-u)*1.6,y-v)));
+      if(space>best){best=space;meta.coords[id]=[x,y]}
+    }
+  edit(1,id,"",0,0,meta);
+  if(devices.length>1){B.value=id;refresh()}
+};
+$("removeNode").onclick=()=>{
+  const id=$("device").value,meta=metadata();
+  delete meta.names[id];delete meta.coords[id];
+  edit(2,id,"",0,0,meta);
+};
+$("undo").onclick=()=>edit(6);
+$("redo").onclick=()=>edit(7);
+$("clear").onclick=()=>edit(5,"","",0,0,{names:{},coords:{},project:"Untitled network"});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") $("presets").hidden=true;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z" && !$("modal").open &&
+    !e.target.closest("input,select")){
+    e.preventDefault();$(e.shiftKey?"redo":"undo").click();
+  }
+});
+
+</script>
+  <script>
+"use strict";
+function table(title,cols,rows,caption="",bars=false){
+  stop();
+  $("heading").textContent=title;
+  const max=bars?Math.max(...rows.map(r=>+r[2]),.0001):1;
+  $("table").innerHTML="<table><thead><tr>"+cols.map(c=>"<th>"+esc(c)+"</th>").join("")+
+    "</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map((value,i)=>
+      `<td ${bars&&i===2?`class="bar-cell" style="--pct:${100*value/max}%"`:""}>${esc(value)}</td>`
+    ).join("")+"</tr>").join("")+"</tbody></table><p>"+esc(caption)+"</p>";
   $("modal").showModal();
 }
-$("dismiss").onclick = () => $("modal").close();
-$("list").onclick = () =>
-  table(
-    "Adjacency list",
-    ["Device", "Neighbours in list order"],
-    [...devices].map((c) => [c, [...read(W.traverse(2, code(c), 0))].join(" → ") || "Isolated"]),
-  );
-for (const [i, id] of ["merge", "quick"].entries())
-  $(id).onclick = () => {
-    if (!links.length) return message("Link analysis", "Add a link first.");
-    table(
-      (i ? "Quick" : "Merge") + " sort · Ascending cost",
-      ["Link", "Cost", "Latency"],
-      records(i + 1).map(([a, b, m, c]) => [a + " – " + b, c, m + " ms"]),
-    );
-  };
-$("selectK").onclick = () => {
-  const k = Number($("k").value);
-  if (!links.length || !Number.isInteger(k) || k < 1 || k > links.length)
-    return message(
-      "Quickselect",
-      links.length ? "Choose a rank from 1 to " + links.length : "Add a link first.",
-    );
-  const [a, b, ms, c] = records(3, k)[0];
-  message("Quickselect · Rank " + k, a + " – " + b, ms + " ms latency  ·  Cost " + c);
-  mark = a + b;
-  route = true;
-  draw();
+function linkTable(title,rows){
+  table(title,["Link","Cost","Latency"],rows.map(([a,b,m,c])=>[displayName(a)+" – "+displayName(b),number(c),number(m)+" ms"]));
+}
+$("dismiss").onclick=()=>$("modal").close();
+$("list").onclick=$("adj").onclick=()=>table("Adjacency list",["Device","Neighbours in list order"],
+  [...devices].map(c=>[displayName(c),[...read(W.traverse(2,code(c),0))].join(" → ")||"Isolated"]),
+  "The most recently connected link comes first. This list includes all installed links.");
+$("hash").onclick=()=>table("Device hash table",["Bucket","Separate chain"],
+  Array.from({length:11},(_,i)=>[i,[...read(W.hashChain(i))].join(" → ")||"—"]),
+  "ASCII device ID modulo 11. Add A, L and W to see three devices in the same bucket.");
+function analyze(){
+  $("k").disabled=$("selectK").disabled=$("merge").disabled=$("quick").disabled=!links.length;
+  $("bench").disabled=!devices;
+  explain("Quickselect · Average O(E)","Rank 1 gives the lowest link latency. Equal weights take separate ranks. Merge sort preserves tie order, while quick sort may change it.");
+  message("Link analysis",links.length+" links · Total cost "+number(sum(links,3)),
+    "Sort by cost or select a latency rank to highlight one link.");
+}
+$("merge").onclick=()=>linkTable("Merge sort · Ascending cost",records(1));
+$("quick").onclick=()=>linkTable("Quick sort · Ascending cost",records(2));
+$("selectK").onclick=()=>{
+  if(!validNumber($("k"))) return notify("Choose a rank from 1 to "+links.length);
+  const e=records(3,+$("k").value)[0];
+  useCost=false;
+  loadFrames([{title:"Quickselect · Rank "+$("k").value,metrics:e[2]+" ms · Cost "+e[3],
+    result:chips(e.slice(0,2),"—"),scene:{mark:e[0]+e[1],edges:[e]}}]);
 };
-
-</script>
-    <script>
-"use strict";
-$("save").onclick = () => {
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify({ devices, links }, null, 2)], { type: "application/json" }),
-  );
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "network.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-};
-$("openFile").onclick = () => $("file").click();
-$("file").onchange = async (e) => {
-  const f = e.target.files[0];
-  if (!f) return;
-  e.target.value = "";
-  try {
-    if (f.size > 1000000) throw Error();
-    const g = JSON.parse(await f.text()),
-      valid = (c) => typeof c === "string" && /^[A-Z]$/.test(c);
-    if (
-      typeof g.devices !== "string" ||
-      g.devices.length > 26 ||
-      !Array.isArray(g.links) ||
-      g.links.length > 325
-    )
-      throw Error();
-    W.stage(0);
-    for (const c of g.devices) if (!valid(c) || !W.stage(1, code(c))) throw Error();
-    for (const row of g.links) {
-      if (!Array.isArray(row) || row.length !== 4) throw Error();
-      const [a, b, m, c] = row;
-      if (
-        !valid(a) ||
-        !valid(b) ||
-        ![m, c].every((v) => Number.isInteger(v) && v >= 0 && v <= 2147483647) ||
-        !W.stage(2, code(a), code(b), m, c)
-      )
-        throw Error();
-    }
-    change(8);
-  } catch {
-    message("Import failed", "Invalid network file", "Your network was preserved.");
+function benchmark(){
+  const a=code(A.value),b=code(B.value);
+  const tests=[
+    ["BFS","V + E",()=>W.route(0,a,b,0)],
+    ["DFS","V + E",()=>W.route(1,a,b,0)],
+    ["Dijkstra · Latency","(V + E) log V",()=>W.route(2,a,b,0)],
+    ["Prim","V² + E",()=>W.spanning(0)],
+    ["Kruskal","E log E",()=>W.spanning(1)],
+    ["Failure check","V + E",()=>W.critical()],
+    ["Merge sort","E log E",()=>W.analyze(1,0)],
+    ["Quick sort","E² worst",()=>W.analyze(2,0)]
+  ];
+  if(links.length) tests.push(["Quickselect","E² worst",()=>W.analyze(3,Math.ceil(links.length/2))]);
+  for(let kind=0;kind<3;++kind){
+    const ids=[...devices].map(code);
+    tests.push([["BST build","AVL build","Red-black build"][kind],kind?"V log V":"V² worst",
+      ()=>{W.treeReset(kind);for(const id of ids) W.insertKey(id)}]);
   }
+  const rows=tests.map(([name,complexity,fn])=>{
+    let count=32, elapsed=0;
+    do{
+      count*=2;
+      const start=performance.now();
+      for(let i=0;i<count;++i) fn();
+      elapsed=performance.now()-start;
+    }while(elapsed<2&&count<32768);
+    const samples=Array.from({length:5},()=>{
+      const start=performance.now();
+      for(let i=0;i<count;++i) fn();
+      return (performance.now()-start)*1000/count;
+    });
+    return [name,complexity,samples.sort((x,y)=>x-y)[2].toFixed(3),count];
+  });
+  return rows;
+}
+$("bench").onclick=()=>{
+  $("bench").disabled=true;
+  setTimeout(()=>{
+    try {
+      if(page==="analysis"&&devices)
+        table("Performance · "+devices.length+" devices, "+links.length+" links",
+          ["Algorithm","Growth","µs / run","Runs / batch"],benchmark(),
+          `Median of five warmed batches including WebAssembly calls, excluding drawing. Routes use ${A.value} to ${B.value}. Tree builds use sorted IDs. V counts devices and E counts links. Results vary by machine and timer resolution.`,true);
+    }finally{$("bench").disabled=!devices}
+  },30);
 };
 
 </script>
-    <script>
+  <script>
 "use strict";
-$("device").replaceChildren(...[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((c) => new Option(c, c)));
-W.edit(0);
-sync(true);
-choose(0);
-run(true);
+const examples={
+  campus:{project:"Campus network",devices:"ABCDEFG",
+    names:{A:"Library",B:"Admin",C:"Science",D:"Hostel",E:"Data center",F:"Engineering",G:"Gateway"},
+    links:[["A","B",8,4],["A","C",3,7],["A","D",6,3],["B","C",5,1],
+      ["B","E",9,5],["C","E",2,6],["C","F",7,2],["D","F",4,3],
+      ["E","F",4,2],["E","G",4,8],["F","G",3,2]]},
+  demo:{project:"Classic demo",devices:"ABCDE",
+    links:[["A","B",4,1],["A","C",1,7],["B","C",1,2],["B","D",3,5],["C","D",8,3],["D","E",2,1],["B","E",9,9]]},
+  branch:{project:"Branch offices",devices:"ABCDEF",
+    names:{A:"Main office",B:"Finance",C:"Sales",D:"Regional hub",E:"North",F:"South"},
+    links:[["A","B",3,2],["A","C",6,1],["B","C",1,4],["C","D",12,9],["D","E",2,2],["D","F",3,3],["E","F",2,2]]}
+};
+function loadNetwork(g,initial=false){
+  const valid=c=>typeof c==="string"&&/^[A-Z]$/.test(c);
+  if(typeof g?.devices!=="string"||g.devices.length>26||!Array.isArray(g.links)||g.links.length>325)
+    throw Error("Invalid network");
+  const meta={project:typeof g.project==="string"&&g.project.trim()?g.project.trim().slice(0,40):"Imported network",
+    names:{},coords:{}};
+  W.stage(0);
+  for(const c of g.devices){
+    if(!valid(c)||!W.stage(1,code(c))) throw Error("Invalid device");
+    const name=g.names?.[c],pt=g.coords?.[c];
+    if(typeof name==="string") meta.names[c]=name.trim().slice(0,20);
+    if(Array.isArray(pt)&&pt.length===2&&pt.every(x=>Number.isFinite(x)&&x>=0&&x<=1)) meta.coords[c]=pt;
+  }
+  for(const row of g.links){
+    if(!Array.isArray(row)||row.length!==4) throw Error("Invalid link");
+    const [a,b,m,c]=row;
+    if(!valid(a)||!valid(b)||![m,c].every(x=>Number.isInteger(x)&&x>=0&&x<=2147483647)||
+      !W.stage(2,code(a),code(b),m,c)) throw Error("Invalid endpoint or weight");
+  }
+  edit(8,"","",0,0,meta,initial);
+}
+$("save").onclick=()=>{
+  const blob=new Blob([JSON.stringify({devices,links,...metadata()},null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="network.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("openFile").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+  const f=e.target.files[0];
+  e.target.value="";
+  if(!f) return;
+  try {
+    if(f.size>1000000) throw Error("Too large");
+    loadNetwork(JSON.parse(await f.text()));
+  }catch{notify("Invalid file. The current network was preserved.")}
+};
+$("examples").onclick=()=>$("presets").hidden=!$("presets").hidden;
+for(const [id,g] of Object.entries(examples)) $(id).onclick=()=>loadNetwork(g);
+document.addEventListener("click",e=>{if(!e.target.closest("#examples")) $("presets").hidden=true});
 
 </script>
-  </body>
+  <script>
+"use strict";
+loadNetwork(examples.campus,true);
+
+</script>
+</body>
 </html>
